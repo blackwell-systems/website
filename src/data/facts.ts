@@ -3,7 +3,7 @@
 // Run ../blog/scripts/check-facts.sh to detect drift across every surface.
 export const facts = {
   downloads: '150K+',
-  totalDownloads: '1M+',
+  totalDownloads: '1.5M+',
   ossProjects: '20+',
   prsMerged: '50+',
   papers: '11',
