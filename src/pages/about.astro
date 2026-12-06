@@ -4,6 +4,7 @@ import { facts } from "~/data/facts";
 import Hero from '~/components/widgets/Hero.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
 import AdoptedBy from '~/components/widgets/AdoptedBy.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
@@ -18,6 +19,38 @@ const CAL = 'https://cal.com/blackwell-systems';
 
 <Layout metadata={metadata}>
   <h1 class="sr-only">About Blackwell Systems</h1>
+
+  <!-- Who -->
+  <Content
+    id="dayna"
+    tagline="About"
+    title="Dayna Blackwell"
+  >
+    <Fragment slot="content">
+      <p class="mb-4">
+        I founded Blackwell Systems to give teams an independent technical read, backed by work they can check.
+      </p>
+      <p class="mb-4">
+        I spent four years on the backend platform behind Best Western Rewards for 10+ million members, and led the
+        company's rollout of AI-assisted engineering for 50-100 engineers. Now I build open-source infrastructure for AI
+        agents, used by 130+ repositories.
+      </p>
+      <p>
+        My book, <a href="/books" class="text-primary">Building AI Agents in Go</a>, was published by Packt in November
+        2026.
+      </p>
+    </Fragment>
+    <Fragment slot="image">
+      <img
+        src="/images/dayna-blackwell.jpg"
+        alt="Dayna Blackwell"
+        width="900"
+        height="900"
+        class="mx-auto w-full max-w-sm rounded-lg shadow-lg"
+        loading="lazy"
+      />
+    </Fragment>
+  </Content>
 
   <Stats
     stats={[
