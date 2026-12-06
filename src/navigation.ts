@@ -4,6 +4,7 @@ export const headerData = {
   links: [
     { text: 'Work', href: '/#projects' },
     { text: 'Services', href: '/services' },
+    { text: 'Books', href: '/books' },
     { text: 'Blog', href: 'https://blog.blackwell-systems.com' },
     { text: 'About', href: '/about' },
     { text: 'Contact', href: '/contact' },
@@ -36,6 +37,7 @@ export const footerData = {
       title: 'Company',
       links: [
         { text: 'Services', href: '/services' },
+        { text: 'Books', href: '/books' },
         { text: 'About', href: '/about' },
         { text: 'Contact', href: '/contact' },
         { text: 'GitHub', href: 'https://github.com/blackwell-systems' },

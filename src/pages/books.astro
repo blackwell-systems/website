@@ -1,0 +1,110 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Books',
+  description:
+    'Books by Dayna Blackwell: Building AI Agents in Go (Packt, 2026), Running Go Agents in Production, and You Don\'t Know JSON.',
+};
+
+const CAL = 'https://cal.com/blackwell-systems';
+const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9781809310859';
+---
+
+<Layout metadata={metadata}>
+  <h1 class="sr-only">Books by Dayna Blackwell</h1>
+
+  <!-- Building AI Agents in Go -->
+  <Content
+    id="building-ai-agents-in-go"
+    tagline="Published by Packt, November 2026"
+    title="Building AI Agents in Go"
+    subtitle="From the agent loop to production. 786 pages, 17 chapters. Learn how AI agents work by building one in Go, from the first request to a service you can leave running, with the standard library."
+    items={[
+      {
+        title: 'Build the loop yourself',
+        description:
+          'Start with a 30-line loop and finish with a crash-triage agent for a real Go web service that reproduces each bug, fixes it, and files one issue per cause.',
+      },
+      {
+        title: 'Measured, not asserted',
+        description:
+          'Every result comes from recorded runs: one sentence in a tool description decided the first move in 79 of 80 replies, parallel agents were no faster than one at about 25 to 60 percent more cost, and 910 crash scenarios produced 0 duplicate actions with idempotency keys.',
+      },
+      {
+        title: 'Production concerns included',
+        description:
+          'Tool calling, context, streaming, MCP, evals across models, sandboxing, prompt-injection defenses, human approval, and crash-safe runs. Every example runs offline with no API key.',
+        callToAction: { text: 'Get the book from Packt', href: PACKT, target: '_blank' },
+      },
+    ]}
+    callToAction={{ text: 'Free sample chapters at golang-agents.com', href: 'https://golang-agents.com', target: '_blank' }}
+  >
+    <Fragment slot="image">
+      <img
+        src="/images/building-ai-agents-in-go-packt.jpg"
+        alt="Building AI Agents in Go: From the Agent Loop to Production, by Dayna Blackwell. Published by Packt."
+        width="1536"
+        height="1024"
+        class="mx-auto w-full rounded-lg shadow-lg"
+        loading="lazy"
+      />
+    </Fragment>
+  </Content>
+
+  <!-- Running Go Agents in Production -->
+  <Content
+    id="running-go-agents-in-production"
+    isReversed
+    tagline="In progress"
+    title="Running Go Agents in Production"
+    subtitle="Identity, governance, and cost for agents at scale. It picks up where the first book ends, with an agent that works, and builds what it takes to run agents for other people."
+    items={[
+      {
+        title: 'Identity on every call',
+        description: 'Many people, teams, and agents on one platform, with every call saying who it acts for.',
+      },
+      {
+        title: 'Rules, not the model, decide',
+        description: 'Policy decides what an agent may do, and cost and state stay bounded as the platform grows.',
+      },
+    ]}
+    callToAction={{ text: 'About the book', href: 'https://golang-agents.com/books/running-go-agents-in-production/', target: '_blank' }}
+  >
+    <Fragment slot="image">
+      <img
+        src="/images/cover-running-go-agents-in-production.jpg"
+        alt="Cover of Running Go Agents in Production: a small blue gopher with a clipboard stands at a control desk beside a kneeling stone android."
+        width="720"
+        height="888"
+        class="mx-auto w-full max-w-sm rounded-lg shadow-lg"
+        loading="lazy"
+      />
+    </Fragment>
+  </Content>
+
+  <!-- You Don't Know JSON -->
+  <Content
+    id="you-dont-know-json"
+    tagline="Leanpub, 2026"
+    title="You Don't Know JSON"
+    subtitle="A 107,000-word technical reference on JSON architecture, schema validation, and API design."
+    callToAction={{ text: 'Read it on Leanpub', href: 'https://leanpub.com/you-dont-know-json', target: '_blank' }}
+  />
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: 'Book a call', href: CAL, icon: 'tabler:calendar' },
+      { text: 'See services', href: '/services', icon: 'tabler:arrow-right' },
+    ]}
+  >
+    <Fragment slot="title">Want the method applied to your systems?</Fragment>
+
+    <Fragment slot="subtitle">
+      The books teach the methods. The practice applies them to your stack: AI governance and enablement, technical
+      due diligence, and AI cost optimization.
+    </Fragment>
+  </CallToAction>
+</Layout>

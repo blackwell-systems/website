@@ -10,14 +10,14 @@ import Layout from '~/layouts/PageLayout.astro';
 const metadata = {
   title: 'Services',
   description:
-    'Independent, evidence-first technical judgment: fractional CTO, technical due diligence, and AI cost optimization. Every recommendation backed by published work and verifiable on your own systems.',
+    'Independent, evidence-first technical judgment: fractional CTO, technical due diligence, AI enablement and governance, and AI cost optimization. Every recommendation backed by published work and verifiable on your own systems.',
 };
 
 const CAL = 'https://cal.com/blackwell-systems';
 ---
 
 <Layout metadata={metadata}>
-  <h1 class="sr-only">Services: fractional CTO, technical due diligence, and AI cost optimization</h1>
+  <h1 class="sr-only">Services: fractional CTO, technical due diligence, AI enablement and governance, and AI cost optimization</h1>
 
   <Stats
     stats={[
@@ -28,13 +28,13 @@ const CAL = 'https://cal.com/blackwell-systems';
     ]}
   />
 
-  <!-- The three services -->
+  <!-- The services -->
   <Features
     id="services"
     tagline="How I work"
     title="One method, several ways in"
     subtitle="One method underneath everything: evidence-first, verifiable, reproducible. Every recommendation is backed by published work and checked on your own data, not asserted. Start with an assessment, or go straight to the service you need."
-    columns={3}
+    columns={2}
     items={[
       {
         title: 'Fractional CTO',
@@ -49,6 +49,13 @@ const CAL = 'https://cal.com/blackwell-systems';
           'Adversarial, not demonstrative: I define what would prove a claim false, then try. Independent evaluation of a technical claim or vendor, is the advantage real, and should you buy, build, or own it, delivered as a decision memo with economics and risk.',
         icon: 'tabler:microscope',
         callToAction: { text: 'Due diligence', href: '#diligence' },
+      },
+      {
+        title: 'AI enablement and governance',
+        description:
+          'Adopt AI across engineering and business teams with a governance baseline mapped to the NIST AI Risk Management Framework, measured ROI against a pre-rollout baseline, and cost kept proportional to value. Built from leading an AI rollout for 50-100 engineers.',
+        icon: 'tabler:shield-check',
+        callToAction: { text: 'AI enablement', href: '#ai-enablement' },
       },
       {
         title: 'AI cost optimization',
@@ -158,6 +165,53 @@ const CAL = 'https://cal.com/blackwell-systems';
           href: 'https://blog.blackwell-systems.com/posts/adversarial-diligence-jev-decision-layer/',
           target: '_blank',
         },
+      },
+    ]}
+  />
+
+  <!-- AI enablement and governance -->
+  <Features
+    id="ai-enablement"
+    tagline="AI enablement and governance"
+    title="Adopt AI across the organization, with controls and a return you can measure"
+    subtitle="Most organizations are already using AI before they have a policy for it. The work is to set the rules that matter where the risk is real (data leaving the organization, agents that take actions), measure whether adoption pays off, and keep spend proportional to value. Methods are written down and mapped to NIST AI RMF and DORA research."
+    columns={3}
+    items={[
+      {
+        title: 'Governance baseline',
+        description:
+          'Approved-tools register, data classes and where each may go, review rules, controls for agents that act (least privilege, approval before side effects, prompt-injection defenses), audit logging, and incident handling. Small enough to adopt in a week.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Enablement and ROI',
+        description:
+          'Measure outcomes your organization already tracks against a baseline captured before rollout, then decide per workflow to expand, hold, or stop. Usage is a precondition, not a result.',
+        icon: 'tabler:chart-line',
+      },
+      {
+        title: 'Cost containment',
+        description:
+          'Inventory every source of AI spend, separate seat costs from usage costs, set budgets and stop conditions for agents, and track unit economics: total spend rises with adoption while cost per unit of work falls.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Rollout and training',
+        description:
+          'Weekly working sessions, playbooks, and a community of practice that move engineers from autocomplete to agents. The model comes from leading an AI-assisted engineering rollout for 50-100 engineers.',
+        icon: 'tabler:school',
+      },
+      {
+        title: 'Evaluation before adoption',
+        description:
+          'Test a tool, model, or vendor on your own tasks before it spreads: named tests, the access each needs, and a stop-or-go decision at the first gate.',
+        icon: 'tabler:flask',
+      },
+      {
+        title: 'Risk assessment',
+        description:
+          'Find how client data reaches third-party model providers, who owns the AI systems, and what investors and partners will probe first, before they ask.',
+        icon: 'tabler:alert-triangle',
       },
     ]}
   />
