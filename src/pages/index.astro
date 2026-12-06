@@ -37,8 +37,9 @@ const CAL = 'https://cal.com/blackwell-systems';
     <Fragment slot="subtitle">
       The outside read a team brings in for the calls that are hard to make from the inside: is the claim real,
       should you build or buy, what should you own, and what is it costing you. Fractional CTO, technical due
-      diligence, and AI cost optimization, from someone who has operated revenue-critical production systems at
-      scale and built the open-source infrastructure the AI ecosystem runs on. Backed by published work and checked
+      diligence, AI enablement and governance, and AI cost optimization, from someone who has operated revenue-critical
+      production systems at scale, built the open-source infrastructure the AI ecosystem runs on, and wrote Building AI
+      Agents in Go (Packt, 2026). Backed by published work and checked
       on your own systems, not asserted.
     </Fragment>
   </Hero>
@@ -48,15 +49,15 @@ const CAL = 'https://cal.com/blackwell-systems';
     <div class="proof-wrap">
       <span class="proof-label">Building on GCF</span>
       <span class="proof-items">
-        <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener" class="proof-item">Chrome DevTools MCP <span class="proof-stars">48.8K ★</span></a>
+        <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener" class="proof-item">Chrome DevTools MCP <span class="proof-stars">61K ★</span></a>
         <span class="proof-sep">·</span>
-        <a href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener" class="proof-item">♦️ OmniRoute <span class="proof-stars">80K+ ★</span></a>
+        <a href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener" class="proof-item">♦️ OmniRoute <span class="proof-stars">90K+ ★</span></a>
         <span class="proof-sep">·</span>
-        <a href="https://github.com/automateyournetwork/netclaw" target="_blank" rel="noopener" class="proof-item">🦞 NetClaw <span class="proof-stars">627 ★</span></a>
+        <a href="https://github.com/automateyournetwork/netclaw" target="_blank" rel="noopener" class="proof-item">🦞 NetClaw <span class="proof-stars">700+ ★</span></a>
         <span class="proof-sep">·</span>
-        <a href="https://github.com/stevesolun/ctx" target="_blank" rel="noopener" class="proof-item">ctx <span class="proof-stars">569 ★</span></a>
+        <a href="https://github.com/stevesolun/ctx" target="_blank" rel="noopener" class="proof-item">ctx <span class="proof-stars">590+ ★</span></a>
         <span class="proof-sep">·</span>
-        <a href="https://github.com/gensecaihq/Wazuh-MCP-Server" target="_blank" rel="noopener" class="proof-item">🛡️ Wazuh MCP <span class="proof-stars">216 ★</span></a>
+        <a href="https://github.com/gensecaihq/Wazuh-MCP-Server" target="_blank" rel="noopener" class="proof-item">🛡️ Wazuh MCP <span class="proof-stars">280+ ★</span></a>
         <span class="proof-sep">·</span>
         <a href="https://speakeasy.com" target="_blank" rel="noopener" class="proof-item"><img src="/logos/speakeasy-logo.svg" alt="Speakeasy" class="proof-logo invert dark:invert-0" /></a>
         <span class="proof-sep">·</span>
@@ -211,8 +212,8 @@ const CAL = 'https://cal.com/blackwell-systems';
     id="services"
     tagline="How I work"
     title="One method, several ways in"
-    subtitle="One method underneath everything: evidence-first, verifiable, reproducible, backed by published work and checked on your own data, not asserted. Most engagements start with an assessment and go deep where it points: fractional CTO, technical due diligence, or AI cost optimization."
-    columns={3}
+    subtitle="One method underneath everything: evidence-first, verifiable, reproducible, backed by published work and checked on your own data, not asserted. Most engagements start with an assessment and go deep where it points: fractional CTO, technical due diligence, AI enablement and governance, or AI cost optimization."
+    columns={2}
     items={[
       {
         title: 'Fractional CTO',
@@ -227,6 +228,13 @@ const CAL = 'https://cal.com/blackwell-systems';
           'Adversarial, not demonstrative: I define what would prove a claim false, then try. Independent evaluation of a technical claim or vendor, is the advantage real, and should you buy, build, or own it, delivered as a decision memo with economics and risk.',
         icon: 'tabler:microscope',
         callToAction: { text: 'Due diligence', href: '/services#diligence' },
+      },
+      {
+        title: 'AI enablement and governance',
+        description:
+          'Adopt AI across engineering and business teams with a governance baseline mapped to the NIST AI Risk Management Framework, measured ROI against a pre-rollout baseline, and cost kept proportional to value. Built from leading an AI rollout for 50-100 engineers.',
+        icon: 'tabler:shield-check',
+        callToAction: { text: 'AI enablement', href: '/services#ai-enablement' },
       },
       {
         title: 'AI cost optimization',
@@ -249,7 +257,7 @@ const CAL = 'https://cal.com/blackwell-systems';
     <Fragment slot="subtitle">
       If you are not technical and do not need a CTO, start with the AI Opportunity Assessment: a fixed-scope,
       vendor-neutral read on where AI actually fits your business and where it does not. It is the front door, and it
-      feeds the three services above when the work is worth it. Plain language, nothing to sell you.
+      feeds the services above when the work is worth it. Plain language, nothing to sell you.
     </Fragment>
   </CallToAction>
 
@@ -263,7 +271,7 @@ const CAL = 'https://cal.com/blackwell-systems';
       {
         title: 'GCF (Graph Compact Format)',
         description:
-          'The AI-native wire format for structured data. 100% LLM comprehension on every frontier model, 90.7% on adversarial payloads. 53-71% fewer tokens than JSON. 2,500+ evaluations across 11 models and 4 providers. Seven implementations, zero runtime dependencies, MCP proxy, 43 billion+ lossless round-trips across 5 formats.',
+          'The AI-native wire format for structured data. 100% LLM comprehension on every frontier model, 90.7% on adversarial payloads. 50-92% fewer tokens than JSON. 2,500+ evaluations across 11 models and 4 providers. Seven implementations, zero runtime dependencies, MCP proxy, 43 billion+ lossless round-trips across 5 formats.',
         icon: 'tabler:file-code',
         callToAction: { text: 'gcformat.com', href: 'https://gcformat.com', target: '_blank' },
       },
@@ -277,7 +285,7 @@ const CAL = 'https://cal.com/blackwell-systems';
       {
         title: 'agent-lsp',
         description:
-          'Code intelligence infrastructure for AI agents. 65 tools, 30 CI-verified languages, 24 agent workflows. Single Go binary. Uses GCF as default output format.',
+          'Code intelligence infrastructure for AI agents. 66 tools, 33 CI-verified languages, 24 agent workflows. Single Go binary. Uses GCF as default output format.',
         icon: 'tabler:code',
         callToAction: { text: 'Repository', href: 'https://github.com/blackwell-systems/agent-lsp', target: '_blank' },
       },
@@ -396,7 +404,7 @@ const CAL = 'https://cal.com/blackwell-systems';
       },
       {
         title: 'Layer 4: Format',
-        description: 'GCF wire format: 53-71% fewer tokens on structured data. 100% LLM comprehension. Drop-in proxy or native encoding in 7 languages.',
+        description: 'GCF wire format: 50-92% fewer tokens on structured data. 100% LLM comprehension. Drop-in proxy or native encoding in 7 languages.',
         icon: 'tabler:file-code',
       },
       {
