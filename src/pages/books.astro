@@ -5,6 +5,7 @@ import BookBlock from '~/components/widgets/BookBlock.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import Button from '~/components/ui/Button.astro';
 
 const metadata = {
   title: 'Books',
@@ -48,6 +49,30 @@ const questions = [
   },
 ];
 
+const companion = [
+  {
+    title: 'Guides for every stage',
+    text: 'Code-first guides on building and running agents in Go. Each one shows its place on the agent compass and has a skill level: beginner, intermediate, or advanced.',
+    icon: 'tabler:compass',
+    link: 'Browse all guides',
+    href: 'https://golang-agents.com/guides/',
+  },
+  {
+    title: 'Free sample of the first book',
+    text: 'A PDF sample of Building AI Agents in Go, so you can read how the book works before you buy it.',
+    icon: 'tabler:file-type-pdf',
+    link: 'Read the sample',
+    href: 'https://golang-agents.com/sample/building-ai-agents-in-go-sample-light.pdf',
+  },
+  {
+    title: 'Production guides for the second book',
+    text: 'Agent identity, gateways, and human approval, three topics from Running Go Agents in Production, written up as free guides.',
+    icon: 'tabler:shield-lock',
+    link: 'Agent identity',
+    href: 'https://golang-agents.com/production/agent-identity/',
+  },
+];
+
 const compass = [
   {
     title: 'Read it by stage',
@@ -78,7 +103,7 @@ const panel =
     <Headline
       tagline="Books"
       title="Three books by Dayna Blackwell"
-      subtitle="Two on building and running AI agents in Go, and one on JSON in production."
+      subtitle="Two on building and running AI agents in Go, and one on JSON in production. Free guides and a sample are on the companion site, golang-agents.com."
     />
     <a
       href={PACKT}
@@ -127,7 +152,7 @@ const panel =
     secondary={{ text: 'Buy on Gumroad', href: 'https://blackwellsystems.gumroad.com/l/go-agents' }}
     more={[
       { text: 'Buy on Leanpub', href: 'https://leanpub.com/building-ai-agents-in-go' },
-      { text: 'Free sample', href: 'https://golang-agents.com' },
+      { text: 'Free sample', href: 'https://golang-agents.com/sample/building-ai-agents-in-go-sample-light.pdf' },
     ]}
   >
     <!-- The agent compass -->
@@ -268,6 +293,41 @@ const panel =
     primary={{ text: 'Get it on Leanpub', href: 'https://leanpub.com/you-dont-know-json' }}
     secondary={{ text: 'Code examples on GitHub', href: 'https://github.com/blackwell-systems/you-dont-know-json' }}
   />
+
+  <!-- Companion site -->
+  <WidgetWrapper id="companion-site" containerClass="max-w-6xl">
+    <div class={panel + ' !mt-0'}>
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-primary">Free to read</p>
+        <h2 class="mt-2 font-heading text-2xl font-bold tracking-tighter text-heading md:text-3xl">
+          The companion site: golang-agents.com
+        </h2>
+        <p class="mt-3 text-muted dark:text-slate-400">
+          A code-first guide to building AI agents in Go that goes with the books. You can read it without buying
+          anything.
+        </p>
+      </div>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          companion.map((c) => (
+            <div class="rounded-xl border border-slate-200 p-5 dark:border-slate-800">
+              <div class="flex items-center gap-3">
+                <Icon name={c.icon} class="h-7 w-7 flex-none text-primary" />
+                <h3 class="font-heading text-lg font-bold text-heading">{c.title}</h3>
+              </div>
+              <p class="mt-3 text-sm text-muted dark:text-slate-400">{c.text}</p>
+              <p class="mt-3 text-sm font-medium">
+                <a href={c.href} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">{c.link}</a>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-8">
+        <Button variant="primary" text="Visit golang-agents.com" href="https://golang-agents.com" target="_blank" />
+      </div>
+    </div>
+  </WidgetWrapper>
 
   <CallToAction
     actions={[
