@@ -60,10 +60,54 @@ const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9
     </Fragment>
   </Content>
 
+  <!-- The agent compass -->
+  <Content
+    id="agent-compass"
+    isReversed
+    tagline="The idea behind the book"
+    title="The agent compass"
+    subtitle="Every turn of an agent runs the same four stages: build the request, call the model, run the tools, and decide whether to go around again. The book draws them as a ring, and every chapter improves one stage or works on the whole loop."
+    items={[
+      {
+        title: 'Read it by stage',
+        description:
+          'Follow one stage through the book. If you care most about how model calls fail and recover, follow stage 2 from the first request in chapter 2 to the retries in chapter 12.',
+      },
+      {
+        title: 'Read it by symptom',
+        description:
+          'Each problem lives in one stage. An agent that never stops is a Decide problem. One that loses track of what it read is a Build-the-request problem. A tool call that does damage is a Run-the-tools problem.',
+      },
+      {
+        title: 'You always know where you are',
+        description:
+          'Every chapter opens with the compass and its stage highlighted, so you can pick the book up again from any chapter.',
+      },
+    ]}
+  >
+    <Fragment slot="image">
+      <img
+        src="/images/agent-compass-light.svg"
+        alt="The agent compass: a ring of four numbered stages, 1 Build the request, 2 Call the model, 3 Run the tools, and 4 Decide, with arrows going around and 'one turn, until an answer or a limit' in the middle. Below it, the chapters of the book on each stage."
+        width="900"
+        height="1195"
+        class="mx-auto w-full max-w-lg rounded-lg shadow-lg dark:hidden"
+        loading="lazy"
+      />
+      <img
+        src="/images/agent-compass-dark.svg"
+        alt="The agent compass: a ring of four numbered stages, 1 Build the request, 2 Call the model, 3 Run the tools, and 4 Decide, with arrows going around and 'one turn, until an answer or a limit' in the middle. Below it, the chapters of the book on each stage."
+        width="900"
+        height="1195"
+        class="mx-auto hidden w-full max-w-lg rounded-lg shadow-lg dark:block"
+        loading="lazy"
+      />
+    </Fragment>
+  </Content>
+
   <!-- Running Go Agents in Production -->
   <Content
     id="running-go-agents-in-production"
-    isReversed
     tagline="The second book, in progress"
     title="Running Go Agents in Production"
     subtitle="Identity, governance, and cost for agents at scale. Getting an agent to work is the easy part. Letting a company run it is another matter."
@@ -102,7 +146,7 @@ const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9
     id="call-path"
     tagline="How the book is organized"
     title="Five questions, then a review"
-    subtitle="Once agents act for real people on real systems, every call that leaves an agent meets the same five questions. The book builds the part of the platform that answers each one, in four parts (who is acting, governing what agents do, running many agents, and changing it safely), then runs a production-readiness review against the result."
+    subtitle="The first book's compass maps one agent's turn. This book maps every call across the platform. Once agents act for real people on real systems, every call that leaves an agent meets the same five questions. The book builds the part of the platform that answers each one, in four parts (who is acting, governing what agents do, running many agents, and changing it safely), then runs a production-readiness review against the result."
     columns={3}
     items={[
       {
@@ -147,6 +191,7 @@ const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9
   <!-- You Don't Know JSON -->
   <Content
     id="you-dont-know-json"
+    isReversed
     tagline="Leanpub, 2026"
     title="You Don't Know JSON"
     subtitle="Beyond six data types. A 107,000-word technical book on the ecosystem knowledge that keeps JSON systems from failing in production."
