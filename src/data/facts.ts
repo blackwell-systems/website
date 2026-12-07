@@ -15,5 +15,5 @@ export const facts = {
   adopterOrgs: '70+',
   gcfDls: '700K+',
   gcfOutsideProjects: '28',
-  agentLspTools: '65',
+  agentLspTools: '66',
 } as const;
