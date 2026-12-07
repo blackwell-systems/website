@@ -1,12 +1,13 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
   title: 'Books',
   description:
-    'Books by Dayna Blackwell: Building AI Agents in Go (Packt, 2026), Running Go Agents in Production, and You Don\'t Know JSON.',
+    'Books by Dayna Blackwell: Building AI Agents in Go (Packt, 2026), Running Go Agents in Production (in progress), and You Don\'t Know JSON (Leanpub).',
 };
 
 const CAL = 'https://cal.com/blackwell-systems';
@@ -21,22 +22,27 @@ const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9
     id="building-ai-agents-in-go"
     tagline="Published by Packt, November 2026"
     title="Building AI Agents in Go"
-    subtitle="From the agent loop to production. 786 pages, 17 chapters. Learn how AI agents work by building one in Go, from the first request to a service you can leave running, with the standard library."
+    subtitle="From the agent loop to production. 786 pages, 17 chapters. An agent is a model in a loop, and this book has you build the loop: from the first request to a service you can leave running, with the standard library."
     items={[
       {
-        title: 'Build the loop yourself',
+        title: 'Build it yourself',
         description:
-          'Start with a 30-line loop and finish with a crash-triage agent for a real Go web service that reproduces each bug, fixes it, and files one issue per cause.',
+          'Start with a 30-line loop and finish with a crash-triage agent for a real Go web service that reproduces each bug, fixes it, and files one issue per cause. net/http, encoding/json/v2 and context, no framework.',
       },
       {
         title: 'Measured, not asserted',
         description:
-          'Every result comes from recorded runs: one sentence in a tool description decided the first move in 79 of 80 replies, parallel agents were no faster than one at about 25 to 60 percent more cost, and 910 crash scenarios produced 0 duplicate actions with idempotency keys.',
+          'Every result comes from recorded runs. One sentence in a tool description decided the first move in 79 of 80 replies. Parallel agents were no faster than one, at about 25 to 60 percent more cost. 910 crash scenarios produced 0 duplicate actions with idempotency keys.',
       },
       {
-        title: 'Production concerns included',
+        title: 'What it covers',
         description:
-          'Tool calling, context, streaming, MCP, evals across models, sandboxing, prompt-injection defenses, human approval, and crash-safe runs. Every example runs offline with no API key.',
+          'Tool calling, context, streaming, MCP, evals across models, sandboxing, prompt-injection defenses, human approval, durable and crash-safe runs. Every example runs offline with no API key, and the code is open source under Apache 2.0.',
+      },
+      {
+        title: 'Who it is for',
+        description:
+          'Go developers who are new to language models and want to understand how agents work before they trust a framework.',
         callToAction: { text: 'Get the book from Packt', href: PACKT, target: '_blank' },
       },
     ]}
@@ -58,17 +64,24 @@ const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9
   <Content
     id="running-go-agents-in-production"
     isReversed
-    tagline="In progress"
+    tagline="The second book, in progress"
     title="Running Go Agents in Production"
-    subtitle="Identity, governance, and cost for agents at scale. It picks up where the first book ends, with an agent that works, and builds what it takes to run agents for other people."
+    subtitle="Identity, governance, and cost for agents at scale. Getting an agent to work is the easy part. Letting a company run it is another matter."
     items={[
       {
-        title: 'Identity on every call',
-        description: 'Many people, teams, and agents on one platform, with every call saying who it acts for.',
+        title: 'Starts where the first book ends',
+        description:
+          'The first book ships one agent for one team. This one runs agents for a company: many people with their own accounts and rights, several agents built by different teams, and many MCP servers behind them, some written by someone else.',
       },
       {
-        title: 'Rules, not the model, decide',
-        description: 'Policy decides what an agent may do, and cost and state stay bounded as the platform grows.',
+        title: 'One platform, built in tested Go',
+        description:
+          'The book builds the platform piece by piece: delegated identity, a default-deny gateway, human approval, tamper-evident audit, a kill switch that reaches calls in flight, tenant isolation, budgets, release gates, and incident runbooks. It is real code, not pseudocode around a vendor framework.',
+      },
+      {
+        title: 'Measured, including the results that went against the design',
+        description:
+          'Each design is tested against real models, with run counts, dates, and costs reported. When replies to customers were not checked, 66 of 120 runs that met a refusal made false claims. A cheaper candidate model paid wrongly in 5 of 80 runs, against 0 of 80 for the current release, so the release gate held it.',
       },
     ]}
     callToAction={{ text: 'About the book', href: 'https://golang-agents.com/books/running-go-agents-in-production/', target: '_blank' }}
@@ -85,14 +98,94 @@ const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9
     </Fragment>
   </Content>
 
+  <Features
+    id="call-path"
+    tagline="How the book is organized"
+    title="Five questions, then a review"
+    subtitle="Once agents act for real people on real systems, every call that leaves an agent meets the same five questions. The book builds the part of the platform that answers each one, in four parts (who is acting, governing what agents do, running many agents, and changing it safely), then runs a production-readiness review against the result."
+    columns={3}
+    items={[
+      {
+        title: 'Who is acting?',
+        description:
+          'Delegated, audience-bound credentials with OAuth, OpenID Connect and token exchange, so every call says who it acts for. MCP servers secured as resource servers.',
+        icon: 'tabler:id-badge',
+      },
+      {
+        title: 'Is it allowed?',
+        description:
+          'A default-deny gateway on every tool call, pinned tool definitions against rug pulls, rules the model cannot override, human approval that scales, and tamper-evident audit with a kill switch.',
+        icon: 'tabler:shield-lock',
+      },
+      {
+        title: 'What does it cost?',
+        description:
+          'Budgets and quotas per tenant, user, and agent, a model gateway that alone holds provider keys, fair sharing of a rate limit, and stopping a runaway before the invoice does.',
+        icon: 'tabler:coin',
+      },
+      {
+        title: 'Does it happen once?',
+        description:
+          'Leases, work queues, locks across processes, and idempotency, so an effect happens once when two machines each believe they own the run. State and migrations on Postgres.',
+        icon: 'tabler:number-1',
+      },
+      {
+        title: 'What happened?',
+        description:
+          'Traces that follow one call across the platform, alerts on denials and cost, incident runbooks with drills, and retention, privacy, and deletion.',
+        icon: 'tabler:file-search',
+      },
+      {
+        title: 'Is it ready?',
+        description:
+          'Evals and model changes as a release gate: regression suites, shadow runs, canaries, and fallback. The book ends with a production-readiness review built to say "not yet."',
+        icon: 'tabler:rocket',
+      },
+    ]}
+  />
+
   <!-- You Don't Know JSON -->
   <Content
     id="you-dont-know-json"
     tagline="Leanpub, 2026"
     title="You Don't Know JSON"
-    subtitle="A 107,000-word technical reference on JSON architecture, schema validation, and API design."
-    callToAction={{ text: 'Read it on Leanpub', href: 'https://leanpub.com/you-dont-know-json', target: '_blank' }}
-  />
+    subtitle="Beyond six data types. A 107,000-word technical book on the ecosystem knowledge that keeps JSON systems from failing in production."
+    items={[
+      {
+        title: 'Why JSON won',
+        description:
+          'JSON displaced XML through an architectural shift, not simplification. Where XML bundled validation, protocols, and security into one specification, JSON provided a minimal core and let JSON Schema, JSON-RPC, and JWT emerge as independent solutions.',
+      },
+      {
+        title: 'The production toolkit',
+        description:
+          'Schema validation that catches errors before production, binary formats (JSONB, BSON, MessagePack, CBOR, Protocol Buffers) and when to use them, and API design patterns that scale to millions of requests.',
+      },
+      {
+        title: 'Pipelines, security, and testing',
+        description:
+          'JSON-RPC, JSON Lines for streaming, data pipeline architectures that process billions of events, security strategies against JWT attacks and injection, and testing approaches that build confidence.',
+      },
+      {
+        title: 'Decision frameworks',
+        description:
+          'How to choose between JSON and its alternatives. Runnable code examples in JavaScript, Go, Python, and Rust, tested chapter by chapter.',
+        callToAction: { text: 'Code examples on GitHub', href: 'https://github.com/blackwell-systems/you-dont-know-json', target: '_blank' },
+      },
+    ]}
+    callToAction={{ text: 'Get it, or read the free sample, on Leanpub', href: 'https://leanpub.com/you-dont-know-json', target: '_blank' }}
+  >
+    <Fragment slot="image">
+      <img
+        src="/images/cover-you-dont-know-json.jpg"
+        alt="Cover of You Don't Know JSON by Dayna Blackwell."
+        width="720"
+        height="1028"
+        class="mx-auto w-full max-w-sm rounded-lg shadow-lg"
+        loading="lazy"
+      />
+    </Fragment>
+  </Content>
 
   <CallToAction
     actions={[
