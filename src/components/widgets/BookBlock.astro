@@ -28,6 +28,7 @@ export interface Props {
   audience?: string;
   primary: Action;
   secondary?: Action;
+  more?: Action[];
 }
 
 const {
@@ -45,6 +46,7 @@ const {
   audience,
   primary,
   secondary,
+  more = [],
 } = Astro.props;
 
 const tones = {
@@ -100,6 +102,7 @@ const tones = {
       <div class="mt-7 flex flex-wrap gap-3">
         <Button variant="primary" text={primary.text} href={primary.href} target="_blank" />
         {secondary && <Button variant="secondary" text={secondary.text} href={secondary.href} target="_blank" />}
+        {more.map((a) => <Button variant="secondary" text={a.text} href={a.href} target="_blank" />)}
       </div>
     </div>
   </div>
