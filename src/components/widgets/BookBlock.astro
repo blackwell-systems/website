@@ -1,0 +1,108 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+export interface Fact {
+  title: string;
+  text: string;
+}
+
+export interface Action {
+  text: string;
+  href: string;
+}
+
+export interface Props {
+  id: string;
+  status: string;
+  tone?: 'green' | 'amber' | 'blue';
+  title: string;
+  subtitle: string;
+  meta?: string[];
+  cover: string;
+  coverAlt: string;
+  coverWidth: number;
+  coverHeight: number;
+  facts: Fact[];
+  audience?: string;
+  primary: Action;
+  secondary?: Action;
+}
+
+const {
+  id,
+  status,
+  tone = 'blue',
+  title,
+  subtitle,
+  meta = [],
+  cover,
+  coverAlt,
+  coverWidth,
+  coverHeight,
+  facts,
+  audience,
+  primary,
+  secondary,
+} = Astro.props;
+
+const tones = {
+  green: 'bg-green-600/15 text-green-700 dark:text-green-400',
+  amber: 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+  blue: 'bg-primary/15 text-primary',
+};
+---
+
+<WidgetWrapper id={id} containerClass="max-w-6xl">
+  <div class="grid items-center gap-10 md:grid-cols-[17rem_1fr] md:gap-14 lg:grid-cols-[19rem_1fr]">
+    <div>
+      <img
+        src={cover}
+        alt={coverAlt}
+        width={coverWidth}
+        height={coverHeight}
+        class="mx-auto w-full max-w-[17rem] rounded-lg shadow-xl ring-1 ring-slate-900/10 dark:ring-white/10 lg:max-w-[19rem]"
+        loading="lazy"
+      />
+    </div>
+
+    <div>
+      <span class:list={['inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider', tones[tone]]}>
+        {status}
+      </span>
+      <h2 class="mt-4 font-heading text-3xl font-bold tracking-tighter text-heading md:text-4xl">{title}</h2>
+      <p class="mt-3 text-lg text-muted dark:text-slate-400">{subtitle}</p>
+      {
+        meta.length > 0 && (
+          <p class="mt-3 text-sm font-medium text-muted dark:text-slate-400">{meta.join('  ·  ')}</p>
+        )
+      }
+
+      <ul class="mt-6 space-y-4">
+        {
+          facts.map((fact) => (
+            <li class="flex gap-3">
+              <Icon
+                name="tabler:check"
+                class="mt-0.5 h-6 w-6 flex-none rounded-full bg-green-600 p-1 text-gray-50 dark:bg-green-700"
+              />
+              <p class="text-muted dark:text-slate-400">
+                <span class="font-medium text-heading dark:text-white">{fact.title}.</span> {fact.text}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      {audience && <p class="mt-5 text-sm italic text-muted dark:text-slate-400">{audience}</p>}
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <Button variant="primary" text={primary.text} href={primary.href} target="_blank" />
+        {secondary && <Button variant="secondary" text={secondary.text} href={secondary.href} target="_blank" />}
+      </div>
+    </div>
+  </div>
+
+  <slot />
+</WidgetWrapper>

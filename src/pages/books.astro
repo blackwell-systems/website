@@ -1,7 +1,9 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import Content from '~/components/widgets/Content.astro';
-import Features from '~/components/widgets/Features.astro';
+import BookBlock from '~/components/widgets/BookBlock.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
@@ -12,225 +14,256 @@ const metadata = {
 
 const CAL = 'https://cal.com/blackwell-systems';
 const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9781809310859';
+
+const questions = [
+  {
+    title: 'Who is acting?',
+    text: 'Delegated, audience-bound credentials with OAuth, OpenID Connect and token exchange, so every call says who it acts for. MCP servers secured as resource servers.',
+    icon: 'tabler:id-badge',
+  },
+  {
+    title: 'Is it allowed?',
+    text: 'A default-deny gateway on every tool call, pinned tool definitions against rug pulls, rules the model cannot override, human approval that scales, and tamper-evident audit with a kill switch.',
+    icon: 'tabler:shield-lock',
+  },
+  {
+    title: 'What does it cost?',
+    text: 'Budgets and quotas per tenant, user, and agent, a model gateway that alone holds provider keys, fair sharing of a rate limit, and stopping a runaway before the invoice does.',
+    icon: 'tabler:coin',
+  },
+  {
+    title: 'Does it happen once?',
+    text: 'Leases, work queues, locks across processes, and idempotency, so an effect happens once when two machines each believe they own the run. State and migrations on Postgres.',
+    icon: 'tabler:number-1',
+  },
+  {
+    title: 'What happened?',
+    text: 'Traces that follow one call across the platform, alerts on denials and cost, incident runbooks with drills, and retention, privacy, and deletion.',
+    icon: 'tabler:file-search',
+  },
+  {
+    title: 'Is it ready?',
+    text: 'Evals and model changes as a release gate: regression suites, shadow runs, canaries, and fallback. The book ends with a production-readiness review built to say "not yet."',
+    icon: 'tabler:rocket',
+  },
+];
+
+const compass = [
+  {
+    title: 'Read it by stage',
+    text: 'Follow one stage through the book. If you care most about how model calls fail and recover, follow stage 2 from the first request in chapter 2 to the retries in chapter 12.',
+  },
+  {
+    title: 'Read it by symptom',
+    text: 'Each problem lives in one stage. An agent that never stops is a Decide problem. One that loses track of what it read is a Build-the-request problem. A tool call that does damage is a Run-the-tools problem.',
+  },
+  {
+    title: 'You always know where you are',
+    text: 'Every chapter opens with the compass and its stage highlighted, so you can pick the book up again from any chapter.',
+  },
+];
+
+const compassAlt =
+  "The agent compass: a ring of four numbered stages, 1 Build the request, 2 Call the model, 3 Run the tools, and 4 Decide, with arrows going around and 'one turn, until an answer or a limit' in the middle. Below it, the chapters of the book on each stage.";
+
+const panel =
+  'mt-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-white/[0.02] p-6 md:p-10';
 ---
 
 <Layout metadata={metadata}>
   <h1 class="sr-only">Books by Dayna Blackwell</h1>
 
-  <!-- Building AI Agents in Go -->
-  <Content
+  <!-- Introduction and the new release -->
+  <WidgetWrapper id="books-intro" containerClass="max-w-6xl">
+    <Headline
+      tagline="Books"
+      title="Three books by Dayna Blackwell"
+      subtitle="Two on building and running AI agents in Go, and one on JSON in production."
+    />
+    <a
+      href={PACKT}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mx-auto block max-w-4xl overflow-hidden rounded-2xl shadow-xl ring-1 ring-slate-900/10 dark:ring-white/10"
+    >
+      <img
+        src="/images/building-ai-agents-in-go-packt.jpg"
+        alt="New release from Packt: Building AI Agents in Go, From the Agent Loop to Production, by Dayna Blackwell."
+        width="1536"
+        height="1024"
+        class="w-full"
+      />
+    </a>
+  </WidgetWrapper>
+
+  <!-- Book 1 -->
+  <BookBlock
     id="building-ai-agents-in-go"
-    tagline="Published by Packt, November 2026"
+    status="Published by Packt"
+    tone="green"
     title="Building AI Agents in Go"
-    subtitle="From the agent loop to production. 786 pages, 17 chapters. An agent is a model in a loop, and this book has you build the loop: from the first request to a service you can leave running, with the standard library."
-    items={[
+    subtitle="From the agent loop to production. An agent is a model in a loop, and this book has you build the loop."
+    meta={['Packt Publishing', 'November 2026', '786 pages', '17 chapters']}
+    cover="/images/cover-building-ai-agents-in-go.jpg"
+    coverAlt="Cover of Building AI Agents in Go by Dayna Blackwell: a small blue gopher with a clipboard faces a kneeling stone android."
+    coverWidth={720}
+    coverHeight={888}
+    facts={[
       {
         title: 'Build it yourself',
-        description:
-          'Start with a 30-line loop and finish with a crash-triage agent for a real Go web service that reproduces each bug, fixes it, and files one issue per cause. net/http, encoding/json/v2 and context, no framework.',
+        text: 'Start with a 30-line loop and finish with a crash-triage agent for a real Go web service that reproduces each bug, fixes it, and files one issue per cause. net/http, encoding/json/v2 and context, no framework.',
       },
       {
         title: 'Measured, not asserted',
-        description:
-          'Every result comes from recorded runs. One sentence in a tool description decided the first move in 79 of 80 replies. Parallel agents were no faster than one, at about 25 to 60 percent more cost. 910 crash scenarios produced 0 duplicate actions with idempotency keys.',
+        text: 'Every result comes from recorded runs. One sentence in a tool description decided the first move in 79 of 80 replies. Parallel agents were no faster than one, at about 25 to 60 percent more cost. 910 crash scenarios produced 0 duplicate actions with idempotency keys.',
       },
       {
-        title: 'What it covers',
-        description:
-          'Tool calling, context, streaming, MCP, evals across models, sandboxing, prompt-injection defenses, human approval, durable and crash-safe runs. Every example runs offline with no API key, and the code is open source under Apache 2.0.',
-      },
-      {
-        title: 'Who it is for',
-        description:
-          'Go developers who are new to language models and want to understand how agents work before they trust a framework.',
-        callToAction: { text: 'Get the book from Packt', href: PACKT, target: '_blank' },
+        title: 'Production concerns included',
+        text: 'Tool calling, context, streaming, MCP, evals across models, sandboxing, prompt-injection defenses, human approval, and crash-safe runs. Every example runs offline with no API key, and the code is open source under Apache 2.0.',
       },
     ]}
-    callToAction={{ text: 'Free sample chapters at golang-agents.com', href: 'https://golang-agents.com', target: '_blank' }}
+    audience="For Go developers who are new to language models and want to understand how agents work before they trust a framework."
+    primary={{ text: 'Get the book from Packt', href: PACKT }}
+    secondary={{ text: 'Free sample chapters', href: 'https://golang-agents.com' }}
   >
-    <Fragment slot="image">
-      <img
-        src="/images/building-ai-agents-in-go-packt.jpg"
-        alt="Building AI Agents in Go: From the Agent Loop to Production, by Dayna Blackwell. Published by Packt."
-        width="1536"
-        height="1024"
-        class="mx-auto w-full rounded-lg shadow-lg"
-        loading="lazy"
-      />
-    </Fragment>
-  </Content>
+    <!-- The agent compass -->
+    <div class={panel}>
+      <div class="grid items-center gap-10 md:grid-cols-2">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-primary">Inside the first book</p>
+          <h3 class="mt-2 font-heading text-2xl font-bold tracking-tighter text-heading md:text-3xl">The agent compass</h3>
+          <p class="mt-3 text-muted dark:text-slate-400">
+            Every turn of an agent runs the same four stages: build the request, call the model, run the tools, and
+            decide whether to go around again. The book draws them as a ring, and every chapter improves one stage or
+            works on the whole loop.
+          </p>
+          <ul class="mt-6 space-y-4">
+            {
+              compass.map((item) => (
+                <li class="flex gap-3">
+                  <Icon
+                    name="tabler:check"
+                    class="mt-0.5 h-6 w-6 flex-none rounded-full bg-green-600 p-1 text-gray-50 dark:bg-green-700"
+                  />
+                  <p class="text-muted dark:text-slate-400">
+                    <span class="font-medium text-heading dark:text-white">{item.title}.</span> {item.text}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <img
+            src="/images/agent-compass-light.svg"
+            alt={compassAlt}
+            width="900"
+            height="1195"
+            class="mx-auto w-full max-w-md rounded-lg shadow-lg dark:hidden"
+            loading="lazy"
+          />
+          <img
+            src="/images/agent-compass-dark.svg"
+            alt={compassAlt}
+            width="900"
+            height="1195"
+            class="mx-auto hidden w-full max-w-md rounded-lg shadow-lg dark:block"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </BookBlock>
 
-  <!-- The agent compass -->
-  <Content
-    id="agent-compass"
-    isReversed
-    tagline="The idea behind the book"
-    title="The agent compass"
-    subtitle="Every turn of an agent runs the same four stages: build the request, call the model, run the tools, and decide whether to go around again. The book draws them as a ring, and every chapter improves one stage or works on the whole loop."
-    items={[
-      {
-        title: 'Read it by stage',
-        description:
-          'Follow one stage through the book. If you care most about how model calls fail and recover, follow stage 2 from the first request in chapter 2 to the retries in chapter 12.',
-      },
-      {
-        title: 'Read it by symptom',
-        description:
-          'Each problem lives in one stage. An agent that never stops is a Decide problem. One that loses track of what it read is a Build-the-request problem. A tool call that does damage is a Run-the-tools problem.',
-      },
-      {
-        title: 'You always know where you are',
-        description:
-          'Every chapter opens with the compass and its stage highlighted, so you can pick the book up again from any chapter.',
-      },
-    ]}
-  >
-    <Fragment slot="image">
-      <img
-        src="/images/agent-compass-light.svg"
-        alt="The agent compass: a ring of four numbered stages, 1 Build the request, 2 Call the model, 3 Run the tools, and 4 Decide, with arrows going around and 'one turn, until an answer or a limit' in the middle. Below it, the chapters of the book on each stage."
-        width="900"
-        height="1195"
-        class="mx-auto w-full max-w-lg rounded-lg shadow-lg dark:hidden"
-        loading="lazy"
-      />
-      <img
-        src="/images/agent-compass-dark.svg"
-        alt="The agent compass: a ring of four numbered stages, 1 Build the request, 2 Call the model, 3 Run the tools, and 4 Decide, with arrows going around and 'one turn, until an answer or a limit' in the middle. Below it, the chapters of the book on each stage."
-        width="900"
-        height="1195"
-        class="mx-auto hidden w-full max-w-lg rounded-lg shadow-lg dark:block"
-        loading="lazy"
-      />
-    </Fragment>
-  </Content>
-
-  <!-- Running Go Agents in Production -->
-  <Content
+  <!-- Book 2 -->
+  <BookBlock
     id="running-go-agents-in-production"
-    tagline="The second book, in progress"
+    status="In progress"
+    tone="amber"
     title="Running Go Agents in Production"
     subtitle="Identity, governance, and cost for agents at scale. Getting an agent to work is the easy part. Letting a company run it is another matter."
-    items={[
+    meta={['The second book', 'Go']}
+    cover="/images/cover-running-go-agents-in-production.jpg"
+    coverAlt="Cover of Running Go Agents in Production by Dayna Blackwell: a small blue gopher with a clipboard stands at a control desk beside a kneeling stone android."
+    coverWidth={720}
+    coverHeight={888}
+    facts={[
       {
         title: 'Starts where the first book ends',
-        description:
-          'The first book ships one agent for one team. This one runs agents for a company: many people with their own accounts and rights, several agents built by different teams, and many MCP servers behind them, some written by someone else.',
+        text: 'The first book ships one agent for one team. This one runs agents for a company: many people with their own accounts and rights, several agents built by different teams, and many MCP servers behind them, some written by someone else.',
       },
       {
         title: 'One platform, built in tested Go',
-        description:
-          'The book builds the platform piece by piece: delegated identity, a default-deny gateway, human approval, tamper-evident audit, a kill switch that reaches calls in flight, tenant isolation, budgets, release gates, and incident runbooks. It is real code, not pseudocode around a vendor framework.',
+        text: 'Delegated identity, a default-deny gateway, human approval, tamper-evident audit, a kill switch that reaches calls in flight, tenant isolation, budgets, release gates, and incident runbooks, as real code and not pseudocode around a vendor framework.',
       },
       {
         title: 'Measured, including the results that went against the design',
-        description:
-          'Each design is tested against real models, with run counts, dates, and costs reported. When replies to customers were not checked, 66 of 120 runs that met a refusal made false claims. A cheaper candidate model paid wrongly in 5 of 80 runs, against 0 of 80 for the current release, so the release gate held it.',
+        text: 'When replies to customers were not checked, 66 of 120 runs that met a refusal made false claims. A cheaper candidate model paid wrongly in 5 of 80 runs, against 0 of 80 for the current release, so the release gate held it.',
       },
     ]}
-    callToAction={{ text: 'About the book', href: 'https://golang-agents.com/books/running-go-agents-in-production/', target: '_blank' }}
+    audience="For engineers and platform teams who have built an agent and now have to run agents for an organization."
+    primary={{ text: 'About the book', href: 'https://golang-agents.com/books/running-go-agents-in-production/' }}
   >
-    <Fragment slot="image">
-      <img
-        src="/images/cover-running-go-agents-in-production.jpg"
-        alt="Cover of Running Go Agents in Production: a small blue gopher with a clipboard stands at a control desk beside a kneeling stone android."
-        width="720"
-        height="888"
-        class="mx-auto w-full max-w-sm rounded-lg shadow-lg"
-        loading="lazy"
-      />
-    </Fragment>
-  </Content>
+    <!-- The call path -->
+    <div class={panel}>
+      <div class="max-w-3xl">
+        <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-primary">Inside the second book</p>
+        <h3 class="mt-2 font-heading text-2xl font-bold tracking-tighter text-heading md:text-3xl">
+          Five questions, then a review
+        </h3>
+        <p class="mt-3 text-muted dark:text-slate-400">
+          The first book's compass maps one agent's turn. This book maps every call across the platform. Once agents act
+          for real people on real systems, every call that leaves an agent meets the same five questions. The book
+          builds the part of the platform that answers each one, in four parts (who is acting, governing what agents do,
+          running many agents, and changing it safely), then runs a production-readiness review against the result.
+        </p>
+      </div>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          questions.map((q) => (
+            <div class="rounded-xl border border-slate-200 p-5 dark:border-slate-800">
+              <div class="flex items-center gap-3">
+                <Icon name={q.icon} class="h-7 w-7 flex-none text-primary" />
+                <h4 class="font-heading text-lg font-bold text-heading">{q.title}</h4>
+              </div>
+              <p class="mt-3 text-sm text-muted dark:text-slate-400">{q.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </BookBlock>
 
-  <Features
-    id="call-path"
-    tagline="How the book is organized"
-    title="Five questions, then a review"
-    subtitle="The first book's compass maps one agent's turn. This book maps every call across the platform. Once agents act for real people on real systems, every call that leaves an agent meets the same five questions. The book builds the part of the platform that answers each one, in four parts (who is acting, governing what agents do, running many agents, and changing it safely), then runs a production-readiness review against the result."
-    columns={3}
-    items={[
-      {
-        title: 'Who is acting?',
-        description:
-          'Delegated, audience-bound credentials with OAuth, OpenID Connect and token exchange, so every call says who it acts for. MCP servers secured as resource servers.',
-        icon: 'tabler:id-badge',
-      },
-      {
-        title: 'Is it allowed?',
-        description:
-          'A default-deny gateway on every tool call, pinned tool definitions against rug pulls, rules the model cannot override, human approval that scales, and tamper-evident audit with a kill switch.',
-        icon: 'tabler:shield-lock',
-      },
-      {
-        title: 'What does it cost?',
-        description:
-          'Budgets and quotas per tenant, user, and agent, a model gateway that alone holds provider keys, fair sharing of a rate limit, and stopping a runaway before the invoice does.',
-        icon: 'tabler:coin',
-      },
-      {
-        title: 'Does it happen once?',
-        description:
-          'Leases, work queues, locks across processes, and idempotency, so an effect happens once when two machines each believe they own the run. State and migrations on Postgres.',
-        icon: 'tabler:number-1',
-      },
-      {
-        title: 'What happened?',
-        description:
-          'Traces that follow one call across the platform, alerts on denials and cost, incident runbooks with drills, and retention, privacy, and deletion.',
-        icon: 'tabler:file-search',
-      },
-      {
-        title: 'Is it ready?',
-        description:
-          'Evals and model changes as a release gate: regression suites, shadow runs, canaries, and fallback. The book ends with a production-readiness review built to say "not yet."',
-        icon: 'tabler:rocket',
-      },
-    ]}
-  />
-
-  <!-- You Don't Know JSON -->
-  <Content
+  <!-- Book 3 -->
+  <BookBlock
     id="you-dont-know-json"
-    isReversed
-    tagline="Leanpub, 2026"
+    status="On Leanpub"
+    tone="blue"
     title="You Don't Know JSON"
-    subtitle="Beyond six data types. A 107,000-word technical book on the ecosystem knowledge that keeps JSON systems from failing in production."
-    items={[
+    subtitle="Beyond six data types. The ecosystem knowledge that keeps JSON systems from failing in production."
+    meta={['Leanpub', '2026', '107,000 words']}
+    cover="/images/cover-you-dont-know-json.jpg"
+    coverAlt="Cover of You Don't Know JSON by Dayna Blackwell."
+    coverWidth={720}
+    coverHeight={1029}
+    facts={[
       {
         title: 'Why JSON won',
-        description:
-          'JSON displaced XML through an architectural shift, not simplification. Where XML bundled validation, protocols, and security into one specification, JSON provided a minimal core and let JSON Schema, JSON-RPC, and JWT emerge as independent solutions.',
+        text: 'JSON displaced XML through an architectural shift, not simplification. Where XML bundled validation, protocols, and security into one specification, JSON provided a minimal core and let JSON Schema, JSON-RPC, and JWT emerge as independent solutions.',
       },
       {
         title: 'The production toolkit',
-        description:
-          'Schema validation that catches errors before production, binary formats (JSONB, BSON, MessagePack, CBOR, Protocol Buffers) and when to use them, and API design patterns that scale to millions of requests.',
+        text: 'Schema validation that catches errors before production, binary formats (JSONB, BSON, MessagePack, CBOR, Protocol Buffers) and when to use them, and API design patterns that scale to millions of requests.',
       },
       {
         title: 'Pipelines, security, and testing',
-        description:
-          'JSON-RPC, JSON Lines for streaming, data pipeline architectures that process billions of events, security strategies against JWT attacks and injection, and testing approaches that build confidence.',
-      },
-      {
-        title: 'Decision frameworks',
-        description:
-          'How to choose between JSON and its alternatives. Runnable code examples in JavaScript, Go, Python, and Rust, tested chapter by chapter.',
-        callToAction: { text: 'Code examples on GitHub', href: 'https://github.com/blackwell-systems/you-dont-know-json', target: '_blank' },
+        text: 'JSON Lines for streaming, data pipelines that process billions of events, defenses against JWT attacks and injection, testing approaches, and decision frameworks for choosing JSON or an alternative. Code examples in JavaScript, Go, Python, and Rust.',
       },
     ]}
-    callToAction={{ text: 'Get it, or read the free sample, on Leanpub', href: 'https://leanpub.com/you-dont-know-json', target: '_blank' }}
-  >
-    <Fragment slot="image">
-      <img
-        src="/images/cover-you-dont-know-json.jpg"
-        alt="Cover of You Don't Know JSON by Dayna Blackwell."
-        width="720"
-        height="1028"
-        class="mx-auto w-full max-w-sm rounded-lg shadow-lg"
-        loading="lazy"
-      />
-    </Fragment>
-  </Content>
+    audience="For backend developers designing APIs, data engineers building pipelines, and architects choosing technologies."
+    primary={{ text: 'Get it on Leanpub', href: 'https://leanpub.com/you-dont-know-json' }}
+    secondary={{ text: 'Code examples on GitHub', href: 'https://github.com/blackwell-systems/you-dont-know-json' }}
+  />
 
   <CallToAction
     actions={[
