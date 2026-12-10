@@ -12,6 +12,8 @@ export const facts = {
   secretManagerDls: '490K+',
   mcpAssertDls: '55,000+',
   adopterRepos: '130+',
+  // Forks created since GCF was vendored into OmniRoute (13,798) plus standalone copies (56) plus direct adopters (138); see blackwell-systems/docs/OMNIROUTE.md
+  reposCarryingCode: '13,900+',
   adopterOrgs: '70+',
   gcfDls: '700K+',
   gcfOutsideProjects: '28',
