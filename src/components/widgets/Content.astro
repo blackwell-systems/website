@@ -68,13 +68,12 @@ const columnsClass =
             <div class:list={['grid mx-auto gap-y-4 md:gap-y-8 gap-8', columnsClass]}>
               {items.map(({ title: itemTitle, description, icon, callToAction }) => (
                 <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-                  <div class="flex flex-row max-w-none">
-                    <div class="flex justify-center">
-                      <Icon
-                        name={icon || 'tabler:check'}
-                        class="flex h-7 w-7 items-center justify-center rounded-full bg-green-600 dark:bg-green-700 text-gray-50 p-1 mr-2 rtl:mr-0 rtl:ml-2"
-                      />
-                    </div>
+                  <div class:list={['flex flex-row max-w-none', { 'border-l-2 border-primary/50 pl-2': !icon }]}>
+                    {icon && (
+                      <div class="flex justify-center">
+                        <Icon name={icon} class="mr-2 h-7 w-7 text-primary rtl:mr-0 rtl:ml-2" />
+                      </div>
+                    )}
                     <div class="mt-0.5">
                       {itemTitle && (
                         <h3 class="text-lg font-medium leading-6 dark:text-white ml-2 rtl:ml-0 rtl:mr-2">
