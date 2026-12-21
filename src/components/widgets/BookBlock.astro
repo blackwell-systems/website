@@ -26,6 +26,7 @@ export interface Props {
   coverHeight: number;
   facts: Fact[];
   audience?: string;
+  note?: string;
   primary: Action;
   secondary?: Action;
   more?: Action[];
@@ -44,6 +45,7 @@ const {
   coverHeight,
   facts,
   audience,
+  note,
   primary,
   secondary,
   more = [],
@@ -70,16 +72,14 @@ const tones = {
     </div>
 
     <div>
-      <span class:list={['inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider', tones[tone]]}>
+      <span
+        class:list={['inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider', tones[tone]]}
+      >
         {status}
       </span>
       <h2 class="mt-4 font-heading text-3xl font-bold tracking-tighter text-heading md:text-4xl">{title}</h2>
       <p class="mt-3 text-lg text-muted dark:text-slate-400">{subtitle}</p>
-      {
-        meta.length > 0 && (
-          <p class="mt-3 text-sm font-medium text-muted dark:text-slate-400">{meta.join('  ·  ')}</p>
-        )
-      }
+      {meta.length > 0 && <p class="mt-3 text-sm font-medium text-muted dark:text-slate-400">{meta.join('  ·  ')}</p>}
 
       <ul class="mt-6 space-y-4">
         {
@@ -98,6 +98,8 @@ const tones = {
       </ul>
 
       {audience && <p class="mt-5 text-sm italic text-muted dark:text-slate-400">{audience}</p>}
+
+      {note && <p class="mt-5 font-medium text-heading dark:text-white">{note}</p>}
 
       <div class="mt-7 flex flex-wrap gap-3">
         <Button variant="primary" text={primary.text} href={primary.href} target="_blank" />
