@@ -1,6 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { facts } from "~/data/facts";
+import { facts } from '~/data/facts';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
@@ -35,12 +35,11 @@ const CAL = 'https://cal.com/blackwell-systems';
     </Fragment>
 
     <Fragment slot="subtitle">
-      The outside read a team brings in for the calls that are hard to make from the inside: is the claim real,
-      should you build or buy, what should you own, and what is it costing you. Fractional CTO, technical due
-      diligence, AI enablement and governance, and AI cost optimization, from someone who has operated revenue-critical
-      production systems at scale, built the open-source infrastructure the AI ecosystem runs on, and wrote Building AI
-      Agents in Go (Packt, 2026). Backed by published work and checked
-      on your own systems, not asserted.
+      The outside read a team brings in for the calls that are hard to make from the inside: is the claim real, should
+      you build or buy, what should you own, and what is it costing you. Fractional CTO, technical due diligence, AI
+      enablement and governance, and AI cost optimization, from someone who has operated revenue-critical production
+      systems at scale, built the open-source infrastructure the AI ecosystem runs on, and wrote Building AI Agents in
+      Go (Packt, 2026). Backed by published work and checked on your own systems, not asserted.
     </Fragment>
   </Hero>
 
@@ -49,23 +48,49 @@ const CAL = 'https://cal.com/blackwell-systems';
     <div class="proof-wrap">
       <span class="proof-label">Building on GCF</span>
       <span class="proof-items">
-        <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener" class="proof-item">Chrome DevTools MCP <span class="proof-stars">61K ★</span></a>
+        <a
+          href="https://github.com/ChromeDevTools/chrome-devtools-mcp"
+          target="_blank"
+          rel="noopener"
+          class="proof-item">Chrome DevTools MCP <span class="proof-stars">61K ★</span></a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener" class="proof-item">♦️ OmniRoute <span class="proof-stars">90K+ ★</span></a>
+        <a href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener" class="proof-item"
+          >♦️ OmniRoute <span class="proof-stars">90K+ ★</span></a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://github.com/automateyournetwork/netclaw" target="_blank" rel="noopener" class="proof-item">🦞 NetClaw <span class="proof-stars">700+ ★</span></a>
+        <a href="https://github.com/automateyournetwork/netclaw" target="_blank" rel="noopener" class="proof-item"
+          >🦞 NetClaw <span class="proof-stars">700+ ★</span></a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://github.com/stevesolun/ctx" target="_blank" rel="noopener" class="proof-item">ctx <span class="proof-stars">590+ ★</span></a>
+        <a href="https://github.com/stevesolun/ctx" target="_blank" rel="noopener" class="proof-item"
+          >ctx <span class="proof-stars">590+ ★</span></a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://github.com/gensecaihq/Wazuh-MCP-Server" target="_blank" rel="noopener" class="proof-item">🛡️ Wazuh MCP <span class="proof-stars">280+ ★</span></a>
+        <a href="https://github.com/gensecaihq/Wazuh-MCP-Server" target="_blank" rel="noopener" class="proof-item"
+          >🛡️ Wazuh MCP <span class="proof-stars">280+ ★</span></a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://speakeasy.com" target="_blank" rel="noopener" class="proof-item"><img src="/logos/speakeasy-logo.svg" alt="Speakeasy" class="proof-logo invert dark:invert-0" /></a>
+        <a href="https://speakeasy.com" target="_blank" rel="noopener" class="proof-item"
+          ><img src="/logos/speakeasy-logo.svg" alt="Speakeasy" class="proof-logo invert dark:invert-0" /></a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://opendataproducts.org/sdk/" target="_blank" rel="noopener" class="proof-item"><img src="/logos/odps-logo.png" alt="ODPS" class="proof-logo" /> SDK <span class="proof-stars">(Linux Foundation)</span></a>
+        <a href="https://opendataproducts.org/sdk/" target="_blank" rel="noopener" class="proof-item"
+          ><img src="/logos/odps-logo.png" alt="ODPS" class="proof-logo" /> SDK <span class="proof-stars"
+            >(Linux Foundation)</span
+          ></a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://neuronest.cc/" target="_blank" rel="noopener" class="proof-item"><span class="nn-logo">🧠</span> NeuroNest</a>
+        <a href="https://neuronest.cc/" target="_blank" rel="noopener" class="proof-item"
+          ><span class="nn-logo">🧠</span> NeuroNest</a
+        >
         <span class="proof-sep">·</span>
-        <a href="https://gcformat.com/ecosystem/adopters.html" target="_blank" rel="noopener" class="proof-item proof-more">and more</a>
+        <a
+          href="https://gcformat.com/ecosystem/adopters.html"
+          target="_blank"
+          rel="noopener"
+          class="proof-item proof-more">and more</a
+        >
       </span>
     </div>
   </section>
@@ -96,7 +121,7 @@ const CAL = 'https://cal.com/blackwell-systems';
       flex-wrap: wrap;
       justify-content: center;
     }
-    
+
     .proof-item {
       font-size: 12px;
       font-weight: 600;
@@ -108,17 +133,29 @@ const CAL = 'https://cal.com/blackwell-systems';
       white-space: nowrap;
       gap: 4px;
     }
-    :global(.dark) .proof-item { color: rgb(148 163 184); }
-    .proof-item:hover { color: var(--aw-color-primary, #6fa2c9); }
+    :global(.dark) .proof-item {
+      color: rgb(148 163 184);
+    }
+    .proof-item:hover {
+      color: var(--aw-color-primary, #6fa2c9);
+    }
     .proof-stars {
       font-size: 10px;
       color: var(--aw-color-primary, #6fa2c9);
       opacity: 0.75;
       font-weight: 700;
     }
-    .proof-sep { color: rgb(203 213 225); font-size: 11px; }
-    :global(.dark) .proof-sep { color: rgb(51 65 85); }
-    .proof-more { font-style: italic; opacity: 0.8; }
+    .proof-sep {
+      color: rgb(203 213 225);
+      font-size: 11px;
+    }
+    :global(.dark) .proof-sep {
+      color: rgb(51 65 85);
+    }
+    .proof-more {
+      font-style: italic;
+      opacity: 0.8;
+    }
     .proof-logo {
       height: 14px;
       width: auto;
@@ -127,8 +164,17 @@ const CAL = 'https://cal.com/blackwell-systems';
       opacity: 0.6;
       transition: opacity 0.2s ease;
     }
-    .proof-item:hover .proof-logo { opacity: 1; }
-    @keyframes nn-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .proof-item:hover .proof-logo {
+      opacity: 1;
+    }
+    @keyframes nn-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
     .nn-logo {
       display: inline-flex;
       align-items: center;
@@ -159,7 +205,10 @@ const CAL = 'https://cal.com/blackwell-systems';
       { title: 'Typical token savings', amount: '70-90%' },
       { title: 'Downloads across the ecosystem', amount: facts.totalDownloads },
       { title: 'Upstream PRs merged', amount: facts.prsMerged },
-      { title: `Repositories carrying our code, ${facts.adopterRepos} using it directly`, amount: facts.reposCarryingCode },
+      {
+        title: `Repositories carrying our code, ${facts.adopterRepos} using it directly`,
+        amount: facts.reposCarryingCode,
+      },
     ]}
   />
 
@@ -187,13 +236,14 @@ const CAL = 'https://cal.com/blackwell-systems';
         description:
           'Published by Packt in November 2026. Tool calling, context, streaming, MCP, evals across models, sandboxing and prompt-injection defenses, crash-safe runs. Every example runs offline with no API key.',
         callToAction: {
-          text: 'Get the book from Packt',
-          href: 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9781809310859',
+          variant: 'primary',
+          text: 'Buy direct, $29',
+          href: 'https://blackwellsystems.gumroad.com/l/go-agents?utm_source=website&utm_medium=site&utm_campaign=home',
           target: '_blank',
         },
       },
     ]}
-    callToAction={{ text: 'See the book and the free 27-page sample', href: 'https://golang-agents.com', target: '_blank' }}
+    callToAction={{ text: 'See all the books', href: '/books' }}
   >
     <Fragment slot="image">
       <img
@@ -201,6 +251,49 @@ const CAL = 'https://cal.com/blackwell-systems';
         alt="Building AI Agents in Go: From the Agent Loop to Production, by Dayna Blackwell. Published by Packt."
         width="1536"
         height="1024"
+        class="mx-auto w-full rounded-lg shadow-lg"
+        loading="lazy"
+      />
+    </Fragment>
+  </Content>
+
+  <!-- The Go Standard Library -->
+  <Content
+    id="standard-library"
+    isReversed
+    tagline="New book"
+    title="The Go Standard Library"
+    subtitle="A practical reference for idiomatic Go programming: how the packages behave, what they guarantee, and where those guarantees end."
+    items={[
+      {
+        title: 'What each package promises',
+        description:
+          'The behavior you can rely on, what can fail, who has to close or cancel what, and which details belong only to the current version of Go.',
+      },
+      {
+        title: '50 chapters, 2,397 pages',
+        description:
+          'Files, JSON, HTTP, concurrency, cryptography, testing and more, for Go 1.27, with 725 example groups you can run.',
+        callToAction: {
+          variant: 'primary',
+          text: 'Buy direct, $49',
+          href: 'https://blackwellsystems.gumroad.com/l/go-standard-library?utm_source=website&utm_medium=site&utm_campaign=home',
+          target: '_blank',
+        },
+      },
+    ]}
+    callToAction={{
+      text: 'Read the free sample',
+      href: 'https://golang-agents.com/sample/the-go-standard-library-sample.pdf',
+      target: '_blank',
+    }}
+  >
+    <Fragment slot="image">
+      <img
+        src="/images/the-go-standard-library-banner.jpg"
+        alt="The Go Standard Library: A Practical Reference for Idiomatic Go Programming, by Dayna Blackwell."
+        width="1536"
+        height="864"
         class="mx-auto w-full rounded-lg shadow-lg"
         loading="lazy"
       />
@@ -249,7 +342,12 @@ const CAL = 'https://cal.com/blackwell-systems';
   <!-- Business-owner entry door -->
   <CallToAction
     actions={[
-      { variant: 'primary', text: 'AI Opportunity Assessment', href: '/ai-opportunity-assessment', icon: 'tabler:compass' },
+      {
+        variant: 'primary',
+        text: 'AI Opportunity Assessment',
+        href: '/ai-opportunity-assessment',
+        icon: 'tabler:compass',
+      },
     ]}
   >
     <Fragment slot="title">Run a business and just need a straight answer on AI?</Fragment>
@@ -315,7 +413,11 @@ const CAL = 'https://cal.com/blackwell-systems';
         description:
           'Local implementations of Google Cloud APIs. Secret Manager has 490K+ downloads, ranked #1 on Google/Bing/DuckDuckGo. KMS, IAM, Eventarc also available.',
         icon: 'tabler:cloud',
-        callToAction: { text: 'Secret Manager', href: 'https://github.com/blackwell-systems/gcp-secret-manager-emulator', target: '_blank' },
+        callToAction: {
+          text: 'Secret Manager',
+          href: 'https://github.com/blackwell-systems/gcp-secret-manager-emulator',
+          target: '_blank',
+        },
       },
     ]}
   />
@@ -329,12 +431,14 @@ const CAL = 'https://cal.com/blackwell-systems';
     items={[
       {
         title: 'mcp-go',
-        description: 'Top-10 all-time contributor. 9 merged PRs: panic recovery, goroutine-leak fixes, and reliability across the SSE and stdio handlers.',
+        description:
+          'Top-10 all-time contributor. 9 merged PRs: panic recovery, goroutine-leak fixes, and reliability across the SSE and stdio handlers.',
         icon: 'tabler:trophy',
       },
       {
         title: 'Model Context Protocol',
-        description: 'Merged fixes across the official MCP SDKs (PHP, Python, Go): schema corrections, exception chaining, and transport handling.',
+        description:
+          'Merged fixes across the official MCP SDKs (PHP, Python, Go): schema corrections, exception chaining, and transport handling.',
         icon: 'tabler:plug',
       },
       {
@@ -344,22 +448,26 @@ const CAL = 'https://cal.com/blackwell-systems';
       },
       {
         title: 'Google',
-        description: 'go-containerregistry: fixed OCI artifact corruption in mutate, added a round-trip test, and corrected registry name parsing.',
+        description:
+          'go-containerregistry: fixed OCI artifact corruption in mutate, added a round-trip test, and corrected registry name parsing.',
         icon: 'tabler:brand-google',
       },
       {
         title: 'Grafana',
-        description: 'mcp-grafana: a Sift panic fix, timestamp validation, and a feature building server instructions from enabled tool categories.',
+        description:
+          'mcp-grafana: a Sift panic fix, timestamp validation, and a feature building server instructions from enabled tool categories.',
         icon: 'tabler:chart-bar',
       },
       {
         title: 'HashiCorp',
-        description: 'terraform-provider-aws: handle the UnsupportedOperationException path in Directory Service so applies stop failing.',
+        description:
+          'terraform-provider-aws: handle the UnsupportedOperationException path in Directory Service so applies stop failing.',
         icon: 'tabler:cloud',
       },
       {
         title: 'Core libraries',
-        description: 'Targeted fixes to widely used projects: pip (PyPA) encoding, a testify suite panic, go-openai stream serialization, and a LangChain text-splitter bug.',
+        description:
+          'Targeted fixes to widely used projects: pip (PyPA) encoding, a testify suite panic, go-openai stream serialization, and a LangChain text-splitter bug.',
         icon: 'tabler:packages',
       },
     ]}
@@ -389,37 +497,44 @@ const CAL = 'https://cal.com/blackwell-systems';
     items={[
       {
         title: 'Layer 1: Model Routing',
-        description: 'Route simple tasks to cheap models (80% savings). RouteLLM, LiteLLM, or custom classifiers. Most teams use one model for everything.',
+        description:
+          'Route simple tasks to cheap models (80% savings). RouteLLM, LiteLLM, or custom classifiers. Most teams use one model for everything.',
         icon: 'tabler:arrows-sort',
       },
       {
         title: 'Layer 2: Transport',
-        description: 'Prompt caching (90% off repeated prefix), batch API (50% off async work), request coalescing. Zero code changes on Anthropic and OpenAI.',
+        description:
+          'Prompt caching (90% off repeated prefix), batch API (50% off async work), request coalescing. Zero code changes on Anthropic and OpenAI.',
         icon: 'tabler:arrows-exchange',
       },
       {
         title: 'Layer 3: Session',
-        description: 'GCF session deduplication: 92% savings by the 5th call. Delta encoding: 81% on re-queries. No other format can do this.',
+        description:
+          'GCF session deduplication: 92% savings by the 5th call. Delta encoding: 81% on re-queries. No other format can do this.',
         icon: 'tabler:refresh',
       },
       {
         title: 'Layer 4: Format',
-        description: 'GCF wire format: 50-92% fewer tokens on structured data. 100% LLM comprehension. Drop-in proxy or native encoding in 7 languages.',
+        description:
+          'GCF wire format: 50-92% fewer tokens on structured data. 100% LLM comprehension. Drop-in proxy or native encoding in 7 languages.',
         icon: 'tabler:file-code',
       },
       {
         title: 'Layer 5: Context',
-        description: 'RAG reranking, CLI output filtering (RTK: 60-90% savings), selective tool loading. Send less irrelevant data into the context window.',
+        description:
+          'RAG reranking, CLI output filtering (RTK: 60-90% savings), selective tool loading. Send less irrelevant data into the context window.',
         icon: 'tabler:search',
       },
       {
         title: 'Layer 6: Output',
-        description: 'Effort parameter (thinking token control), structured outputs, Caveman-style compression. Output tokens cost 3-6x more than input.',
+        description:
+          'Effort parameter (thinking token control), structured outputs, Caveman-style compression. Output tokens cost 3-6x more than input.',
         icon: 'tabler:arrows-minimize',
       },
       {
         title: 'Layer 7: Architecture',
-        description: 'Agent loop redesign, task budgets, parallel tool execution, progressive disclosure. The loop is where all optimizations compound most aggressively.',
+        description:
+          'Agent loop redesign, task budgets, parallel tool execution, progressive disclosure. The loop is where all optimizations compound most aggressively.',
         icon: 'tabler:topology-star',
       },
     ]}
@@ -462,10 +577,16 @@ const CAL = 'https://cal.com/blackwell-systems';
   <section class="py-16 bg-white dark:bg-[#252627]">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl text-center">
       <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
-        <iframe src="https://gcformat.com/calculator-embed.html" style="width:100%; height:900px; border:none; background: transparent;" loading="lazy"></iframe>
+        <iframe
+          src="https://gcformat.com/calculator-embed.html"
+          style="width:100%; height:900px; border:none; background: transparent;"
+          loading="lazy"></iframe>
       </div>
       <div class="mt-8">
-        <a href={CAL} class="inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-400 shadow-xl shadow-primary-500/20 px-8 py-4 text-lg">
+        <a
+          href={CAL}
+          class="inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-400 shadow-xl shadow-primary-500/20 px-8 py-4 text-lg"
+        >
           Book a Free Audit →
         </a>
         <p class="text-sm text-slate-500 mt-3">30 minutes. We'll show you your actual savings on your real data.</p>
@@ -493,8 +614,8 @@ const CAL = 'https://cal.com/blackwell-systems';
 
     <Fragment slot="subtitle">
       Whether you want a plain-language read on where AI fits your business, a full-time-CTO-level call, a vendor or
-      claim to verify, or an LLM bill that is too high, the work is the same: independent judgment, backed by
-      published evidence and checked on your own data. Book a call and tell me the question.
+      claim to verify, or an LLM bill that is too high, the work is the same: independent judgment, backed by published
+      evidence and checked on your own data. Book a call and tell me the question.
     </Fragment>
   </CallToAction>
 </Layout>
