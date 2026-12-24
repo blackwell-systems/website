@@ -16,7 +16,7 @@ const {
   panel: panelClass = '',
   title: titleClass = '',
   description: descriptionClass = '',
-  icon: defaultIconClass = 'text-primary dark:text-slate-200 border-primary dark:border-primary',
+  icon: defaultIconClass = 'text-primary border-line-strong',
 } = classes;
 ---
 
@@ -37,15 +37,24 @@ const {
                 {(icon || defaultIcon) && (
                   <Icon
                     name={icon || defaultIcon}
-                    class={twMerge('w-10 h-10 p-2 rounded-full border-2', defaultIconClass, itemClasses?.icon)}
+                    class={twMerge('w-10 h-10 p-2 rounded-full border', defaultIconClass, itemClasses?.icon)}
                   />
                 )}
               </div>
             </div>
-            {index !== items.length - 1 && <div class="w-px h-full bg-black/10 dark:bg-slate-400/50" />}
+            {index !== items.length - 1 && <div class="w-px h-full bg-line-strong" />}
           </div>
           <div class={`pt-1 ${index !== items.length - 1 ? 'pb-8' : ''}`}>
-            {title && <p class={twMerge('text-xl font-bold', titleClass, itemClasses?.title)} set:html={title} />}
+            {title && (
+              <p
+                class={twMerge(
+                  'font-heading text-xl font-bold leading-snug tracking-tighter text-heading',
+                  titleClass,
+                  itemClasses?.title
+                )}
+                set:html={title}
+              />
+            )}
             {description && (
               <p
                 class={twMerge('text-muted mt-2', descriptionClass, itemClasses?.description)}

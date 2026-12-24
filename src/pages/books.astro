@@ -94,8 +94,7 @@ const compass = [
 const compassAlt =
   "The agent compass: a ring of four numbered stages, 1 Build the request, 2 Call the model, 3 Run the tools, and 4 Decide, with arrows going around and 'one turn, until an answer or a limit' in the middle. Below it, the chapters of the book on each stage.";
 
-const panel =
-  'mt-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-white/[0.02] p-6 md:p-10';
+const panel = 'panel mt-14 p-6 md:p-10';
 ---
 
 <Layout metadata={metadata}>
@@ -108,10 +107,7 @@ const panel =
       title="Four books by Dayna Blackwell"
       subtitle="A reference to Go's standard library, two books on building and running AI agents in Go, and one on JSON in production."
     />
-    <a
-      href="#building-ai-agents-in-go"
-      class="mx-auto block max-w-4xl overflow-hidden rounded-2xl shadow-xl ring-1 ring-slate-900/10 dark:ring-white/10"
-    >
+    <a href="#building-ai-agents-in-go" class="frame mx-auto block max-w-4xl overflow-hidden">
       <img
         src="/images/building-ai-agents-in-go-packt.jpg"
         alt="New release from Packt: Building AI Agents in Go, From the Agent Loop to Production, by Dayna Blackwell."
@@ -123,7 +119,7 @@ const panel =
   </WidgetWrapper>
 
   <WidgetWrapper id="out-now" containerClass="max-w-6xl pb-0 md:pb-0 lg:pb-0">
-    <h2 class="font-heading text-3xl font-bold tracking-tighter text-heading md:text-4xl">Out now</h2>
+    <h2 class="mono-label border-b border-line pb-3">Out now</h2>
   </WidgetWrapper>
 
   <!-- The Go Standard Library -->
@@ -200,23 +196,21 @@ const panel =
     <div class={panel}>
       <div class="grid items-center gap-10 md:grid-cols-2">
         <div>
-          <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-primary">
-            Inside Building AI Agents in Go
-          </p>
-          <h3 class="mt-2 font-heading text-2xl font-bold tracking-tighter text-heading md:text-3xl">
+          <p class="section-eyebrow">Inside Building AI Agents in Go</p>
+          <h3 class="font-heading text-2xl font-bold leading-tighter tracking-tighter text-heading md:text-3xl">
             The agent compass
           </h3>
-          <p class="mt-3 text-muted dark:text-slate-400">
+          <p class="mt-4 text-muted">
             Every turn of an agent runs the same four stages: build the request, call the model, run the tools, and
             decide whether to go around again. The book draws them as a ring, and every chapter improves one stage or
             works on the whole loop.
           </p>
-          <ul class="mt-6 space-y-4">
+          <ul class="mt-7 space-y-5">
             {
               compass.map((item) => (
-                <li class="border-l-2 border-primary/50 pl-4">
-                  <p class="text-muted dark:text-slate-400">
-                    <span class="font-medium text-heading dark:text-white">{item.title}.</span> {item.text}
+                <li class="point">
+                  <p class="text-muted">
+                    <span class="font-medium text-heading">{item.title}.</span> {item.text}
                   </p>
                 </li>
               ))
@@ -229,7 +223,7 @@ const panel =
             alt={compassAlt}
             width="900"
             height="1195"
-            class="mx-auto w-full max-w-md rounded-lg shadow-lg dark:hidden"
+            class="frame mx-auto w-full max-w-md dark:hidden"
             loading="lazy"
           />
           <img
@@ -237,7 +231,7 @@ const panel =
             alt={compassAlt}
             width="900"
             height="1195"
-            class="mx-auto hidden w-full max-w-md rounded-lg shadow-lg dark:block"
+            class="frame mx-auto hidden w-full max-w-md dark:block"
             loading="lazy"
           />
         </div>
@@ -248,11 +242,11 @@ const panel =
     <div class={panel}>
       <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div class="max-w-3xl">
-          <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-primary">Free to read</p>
-          <h2 class="mt-2 font-heading text-2xl font-bold tracking-tighter text-heading md:text-3xl">
+          <p class="section-eyebrow">Free to read</p>
+          <h2 class="font-heading text-2xl font-bold leading-tighter tracking-tighter text-heading md:text-3xl">
             The companion site: golang-agents.com
           </h2>
-          <p class="mt-3 text-muted dark:text-slate-400">
+          <p class="mt-4 text-muted">
             A code-first guide to building AI agents in Go that goes with the books. You can read it without buying
             anything.
           </p>
@@ -261,17 +255,17 @@ const panel =
           <Button variant="primary" text="Visit golang-agents.com" href="https://golang-agents.com" target="_blank" />
         </div>
       </div>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           companion.map((c) => (
-            <div class="rounded-xl border border-slate-200 p-5 dark:border-slate-800">
+            <div class="card flex flex-col p-5">
               <div class="flex items-center gap-3">
-                <Icon name={c.icon} class="h-7 w-7 flex-none text-primary" />
-                <h3 class="font-heading text-lg font-bold text-heading">{c.title}</h3>
+                <Icon name={c.icon} class="h-6 w-6 flex-none text-primary" />
+                <h3 class="font-heading text-lg font-bold leading-snug tracking-tighter text-heading">{c.title}</h3>
               </div>
-              <p class="mt-3 text-sm text-muted dark:text-slate-400">{c.text}</p>
-              <p class="mt-3 text-sm font-medium">
-                <a href={c.href} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
+              <p class="mt-3 text-sm text-muted">{c.text}</p>
+              <p class="mt-auto pt-4">
+                <a href={c.href} target="_blank" rel="noopener noreferrer" class="link-arrow">
                   {c.link}
                 </a>
               </p>
@@ -314,7 +308,7 @@ const panel =
   />
 
   <WidgetWrapper id="coming-soon" containerClass="max-w-6xl pb-0 md:pb-0 lg:pb-0">
-    <h2 class="font-heading text-3xl font-bold tracking-tighter text-heading md:text-4xl">Coming soon</h2>
+    <h2 class="mono-label border-b border-line pb-3">Coming soon</h2>
   </WidgetWrapper>
 
   <!-- Running Go Agents in Production -->
@@ -349,28 +343,26 @@ const panel =
     <!-- The call path -->
     <div class={panel}>
       <div class="max-w-3xl">
-        <p class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-primary">
-          Inside Running Go Agents in Production
-        </p>
-        <h3 class="mt-2 font-heading text-2xl font-bold tracking-tighter text-heading md:text-3xl">
+        <p class="section-eyebrow">Inside Running Go Agents in Production</p>
+        <h3 class="font-heading text-2xl font-bold leading-tighter tracking-tighter text-heading md:text-3xl">
           Five questions, then a review
         </h3>
-        <p class="mt-3 text-muted dark:text-slate-400">
+        <p class="mt-4 text-muted">
           The first book's compass maps one agent's turn. This book maps every call across the platform. Once agents act
           for real people on real systems, every call that leaves an agent meets the same five questions. The book
           builds the part of the platform that answers each one, in four parts (who is acting, governing what agents do,
           running many agents, and changing it safely), then runs a production-readiness review against the result.
         </p>
       </div>
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           questions.map((q) => (
-            <div class="rounded-xl border border-slate-200 p-5 dark:border-slate-800">
+            <div class="card flex flex-col p-5">
               <div class="flex items-center gap-3">
-                <Icon name={q.icon} class="h-7 w-7 flex-none text-primary" />
-                <h4 class="font-heading text-lg font-bold text-heading">{q.title}</h4>
+                <Icon name={q.icon} class="h-6 w-6 flex-none text-primary" />
+                <h4 class="font-heading text-lg font-bold leading-snug tracking-tighter text-heading">{q.title}</h4>
               </div>
-              <p class="mt-3 text-sm text-muted dark:text-slate-400">{q.text}</p>
+              <p class="mt-3 text-sm text-muted">{q.text}</p>
             </div>
           ))
         }
