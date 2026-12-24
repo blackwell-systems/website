@@ -10,13 +10,14 @@ import Button from '~/components/ui/Button.astro';
 const metadata = {
   title: 'Books',
   description:
-    "Books by Dayna Blackwell: The Go Standard Library (2026), Building AI Agents in Go (Packt, 2026), Running Go Agents in Production (in progress), and You Don't Know JSON (Leanpub).",
+    "Books by Dayna Blackwell: The Go Standard Library (2026), Building AI Agents in Go (Packt, 2026), Running Go Agents in Production (in progress), and You Don't Know JSON, Second Edition (2026).",
 };
 
 const CAL = 'https://cal.com/blackwell-systems';
 const tracked = '?utm_source=website&utm_medium=site&utm_campaign=books';
 const STDLIB = `https://blackwellsystems.gumroad.com/l/go-standard-library${tracked}`;
 const AGENTS = `https://blackwellsystems.gumroad.com/l/go-agents${tracked}`;
+const JSON_BOOK = `https://blackwellsystems.gumroad.com/l/you-dont-know-json${tracked}`;
 const PACKT = 'https://www.packtpub.com/en-us/product/building-ai-agents-in-go-9781809310859';
 
 const questions = [
@@ -276,35 +277,44 @@ const panel = 'panel mt-14 p-6 md:p-10';
     </div>
   </BookBlock>
 
-  <!-- You Don't Know JSON -->
+  <!-- You Don't Know JSON, Second Edition -->
   <BookBlock
     id="you-dont-know-json"
-    status="On Leanpub"
-    tone="blue"
-    title="You Don't Know JSON"
-    subtitle="Beyond six data types. The ecosystem knowledge that keeps JSON systems from failing in production."
-    meta={['Leanpub', '2026']}
-    cover="/images/cover-you-dont-know-json.jpg"
-    coverAlt="Cover of You Don't Know JSON by Dayna Blackwell."
+    status="New edition"
+    tone="green"
+    title="You Don't Know JSON, Second Edition"
+    subtitle="What JSON leaves to you, from validation to security. JSON takes an afternoon to learn, which is why it is so easy to miss how much it leaves for you to decide."
+    meta={['December 2026', '588 pages', '14 chapters']}
+    cover="/images/cover-you-dont-know-json-2e.jpg"
+    coverAlt="Cover of You Don't Know JSON, Second Edition, by Dayna Blackwell: five pairs of nested curly braces around a black dot."
     coverWidth={720}
-    coverHeight={1029}
+    coverHeight={888}
     facts={[
       {
-        title: 'Why JSON won',
-        text: 'JSON displaced XML through an architectural shift, not simplification. Where XML bundled validation, protocols, and security into one specification, JSON provided a minimal core and let JSON Schema, JSON-RPC, and JWT emerge as independent solutions.',
+        title: 'Catch what valid JSON lets through',
+        text: 'One valid refund request names the amount twice. SQLite reads 10 and approves it; Python reads 1000 and pays it. Neither program broke a rule. The book covers repeated names, numbers that change when they are read, and values that are missing rather than null.',
       },
       {
-        title: 'The production toolkit',
-        text: 'Schema validation that catches errors before production, binary formats (JSONB, BSON, MessagePack, CBOR, Protocol Buffers) and when to use them, and API design patterns that scale to millions of requests.',
+        title: 'From the first document to production',
+        text: 'One small system, followed through validation, storage, APIs, streams, security and data pipelines: JSON Schema, PostgreSQL JSONB, MessagePack, CBOR and Protocol Buffers, JSON-RPC, JSON Lines, and JSON Web Tokens.',
       },
       {
-        title: 'Pipelines, security, and testing',
-        text: 'JSON Lines for streaming, data pipelines that process billions of events, defenses against JWT attacks and injection, testing approaches, and decision frameworks for choosing JSON or an alternative. Code examples in JavaScript, Go, Python, and Rust.',
+        title: 'Revised throughout',
+        text: '118 original diagrams and 339 numbered listings, with free example code in Python, JavaScript, Go and SQL. Five fully themed PDFs, plus EPUB.',
       },
     ]}
-    audience="For backend developers designing APIs, data engineers building pipelines, and architects choosing technologies."
-    primary={{ text: 'Buy on Leanpub', href: 'https://leanpub.com/you-dont-know-json' }}
-    secondary={{ text: 'Code examples on GitHub', href: 'https://github.com/blackwell-systems/you-dont-know-json' }}
+    audience="For anyone who can read a simple program. You do not need to know JSON's standards, databases or security."
+    note="Bought the first edition on Leanpub? The second is free in your library there."
+    primary={{ text: 'Buy on Gumroad, $29', href: JSON_BOOK }}
+    secondary={{ text: 'Buy on Leanpub', href: 'https://leanpub.com/you-dont-know-json' }}
+    more={[
+      {
+        text: 'Free sample',
+        href: 'https://blackwell-systems.github.io/you-dont-know-json/sample/you-dont-know-json-sample.pdf',
+      },
+      { text: 'Try the demo', href: 'https://blackwell-systems.github.io/you-dont-know-json/' },
+      { text: 'Example code', href: 'https://github.com/blackwell-systems/you-dont-know-json' },
+    ]}
   />
 
   <WidgetWrapper id="coming-soon" containerClass="max-w-6xl pb-0 md:pb-0 lg:pb-0">

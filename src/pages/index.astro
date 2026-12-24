@@ -229,6 +229,48 @@ const CAL = 'https://cal.com/blackwell-systems';
     </Fragment>
   </Content>
 
+  <!-- You Don't Know JSON, Second Edition -->
+  <Content
+    id="you-dont-know-json"
+    tagline="New edition"
+    title="You Don't Know JSON"
+    subtitle="Second Edition. What JSON leaves to you, from validation to security."
+    items={[
+      {
+        title: 'One valid document, two answers',
+        description:
+          'A refund request names the amount twice. SQLite reads 10 and approves it; Python reads 1000 and pays it. The document is valid JSON, and neither program broke a rule.',
+      },
+      {
+        title: '14 chapters, 588 pages',
+        description:
+          'Validation, storage, APIs, streams, security and data pipelines, revised throughout, with 118 diagrams and free example code in Python, JavaScript, Go and SQL.',
+        callToAction: {
+          variant: 'primary',
+          text: 'Buy direct, $29',
+          href: 'https://blackwellsystems.gumroad.com/l/you-dont-know-json?utm_source=website&utm_medium=site&utm_campaign=home',
+          target: '_blank',
+        },
+      },
+    ]}
+    callToAction={{
+      text: 'Try the demo',
+      href: 'https://blackwell-systems.github.io/you-dont-know-json/',
+      target: '_blank',
+    }}
+  >
+    <Fragment slot="image">
+      <img
+        src="/images/you-dont-know-json-2e-mockup.jpg"
+        alt="Three copies of You Don't Know JSON, Second Edition, by Dayna Blackwell."
+        width="1254"
+        height="1254"
+        class="frame mx-auto w-full"
+        loading="lazy"
+      />
+    </Fragment>
+  </Content>
+
   <!-- The offer: services + the entry door -->
   <Features
     id="services"
