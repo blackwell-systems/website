@@ -31,7 +31,7 @@ const CAL = 'https://cal.com/blackwell-systems';
     ]}
   >
     <Fragment slot="title">
-      Independent, <span class="text-accent dark:text-white">evidence-first</span> technical judgment.
+      Independent, <span class="italic font-medium text-white whitespace-nowrap">evidence-first</span> technical judgment.
     </Fragment>
 
     <Fragment slot="subtitle">
@@ -44,129 +44,58 @@ const CAL = 'https://cal.com/blackwell-systems';
   </Hero>
 
   <!-- Social proof: GCF adoption across the ecosystem (styled after the gcf site's SocialProof) -->
-  <section class="-mt-12 md:-mt-20 pb-6">
-    <div class="proof-wrap">
-      <span class="proof-label">Building on GCF</span>
-      <span class="proof-items">
+  <section class="-mt-10 md:-mt-16 pb-4">
+    <div class="strip">
+      <span class="strip-label">Building on GCF</span>
+      <span class="strip-items">
         <a
           href="https://github.com/ChromeDevTools/chrome-devtools-mcp"
           target="_blank"
           rel="noopener"
-          class="proof-item">Chrome DevTools MCP <span class="proof-stars">61K ★</span></a
+          class="strip-item">Chrome DevTools MCP <span class="strip-note">61K ★</span></a
         >
-        <span class="proof-sep">·</span>
-        <a href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener" class="proof-item"
-          >♦️ OmniRoute <span class="proof-stars">90K+ ★</span></a
+        <span class="strip-sep">·</span>
+        <a href="https://github.com/cheaper-inference/OmniRoute" target="_blank" rel="noopener" class="strip-item"
+          >♦️ OmniRoute <span class="strip-note">90K+ ★</span></a
         >
-        <span class="proof-sep">·</span>
-        <a href="https://github.com/automateyournetwork/netclaw" target="_blank" rel="noopener" class="proof-item"
-          >🦞 NetClaw <span class="proof-stars">700+ ★</span></a
+        <span class="strip-sep">·</span>
+        <a href="https://github.com/automateyournetwork/netclaw" target="_blank" rel="noopener" class="strip-item"
+          >🦞 NetClaw <span class="strip-note">700+ ★</span></a
         >
-        <span class="proof-sep">·</span>
-        <a href="https://github.com/stevesolun/ctx" target="_blank" rel="noopener" class="proof-item"
-          >ctx <span class="proof-stars">590+ ★</span></a
+        <span class="strip-sep">·</span>
+        <a href="https://github.com/stevesolun/ctx" target="_blank" rel="noopener" class="strip-item"
+          >ctx <span class="strip-note">590+ ★</span></a
         >
-        <span class="proof-sep">·</span>
-        <a href="https://github.com/gensecaihq/Wazuh-MCP-Server" target="_blank" rel="noopener" class="proof-item"
-          >🛡️ Wazuh MCP <span class="proof-stars">280+ ★</span></a
+        <span class="strip-sep">·</span>
+        <a href="https://github.com/gensecaihq/Wazuh-MCP-Server" target="_blank" rel="noopener" class="strip-item"
+          >🛡️ Wazuh MCP <span class="strip-note">280+ ★</span></a
         >
-        <span class="proof-sep">·</span>
-        <a href="https://speakeasy.com" target="_blank" rel="noopener" class="proof-item"
-          ><img src="/logos/speakeasy-logo.svg" alt="Speakeasy" class="proof-logo invert dark:invert-0" /></a
+        <span class="strip-sep">·</span>
+        <a href="https://speakeasy.com" target="_blank" rel="noopener" class="strip-item"
+          ><img src="/logos/speakeasy-logo.svg" alt="Speakeasy" class="strip-logo" /></a
         >
-        <span class="proof-sep">·</span>
-        <a href="https://opendataproducts.org/sdk/" target="_blank" rel="noopener" class="proof-item"
-          ><img src="/logos/odps-logo.png" alt="ODPS" class="proof-logo" /> SDK <span class="proof-stars"
+        <span class="strip-sep">·</span>
+        <a href="https://opendataproducts.org/sdk/" target="_blank" rel="noopener" class="strip-item"
+          ><img src="/logos/odps-logo.png" alt="ODPS" class="strip-logo" /> SDK <span class="strip-note"
             >(Linux Foundation)</span
           ></a
         >
-        <span class="proof-sep">·</span>
-        <a href="https://neuronest.cc/" target="_blank" rel="noopener" class="proof-item"
+        <span class="strip-sep">·</span>
+        <a href="https://neuronest.cc/" target="_blank" rel="noopener" class="strip-item"
           ><span class="nn-logo">🧠</span> NeuroNest</a
         >
-        <span class="proof-sep">·</span>
+        <span class="strip-sep">·</span>
         <a
           href="https://gcformat.com/ecosystem/adopters.html"
           target="_blank"
           rel="noopener"
-          class="proof-item proof-more">and more</a
+          class="strip-item strip-more">and more</a
         >
       </span>
     </div>
   </section>
 
   <style>
-    .proof-wrap {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 10px;
-      flex-wrap: wrap;
-      line-height: 1.2;
-    }
-    .proof-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgb(148 163 184 / 0.9);
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-    }
-    .proof-items {
-      display: flex;
-      align-items: center;
-      gap: 5px 9px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .proof-item {
-      font-size: 12px;
-      font-weight: 600;
-      color: rgb(100 116 139);
-      text-decoration: none;
-      transition: color 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-      gap: 4px;
-    }
-    :global(.dark) .proof-item {
-      color: rgb(148 163 184);
-    }
-    .proof-item:hover {
-      color: var(--aw-color-primary, #6fa2c9);
-    }
-    .proof-stars {
-      font-size: 10px;
-      color: var(--aw-color-primary, #6fa2c9);
-      opacity: 0.75;
-      font-weight: 700;
-    }
-    .proof-sep {
-      color: rgb(203 213 225);
-      font-size: 11px;
-    }
-    :global(.dark) .proof-sep {
-      color: rgb(51 65 85);
-    }
-    .proof-more {
-      font-style: italic;
-      opacity: 0.8;
-    }
-    .proof-logo {
-      height: 14px;
-      width: auto;
-      display: inline;
-      vertical-align: text-top;
-      opacity: 0.6;
-      transition: opacity 0.2s ease;
-    }
-    .proof-item:hover .proof-logo {
-      opacity: 1;
-    }
     @keyframes nn-spin {
       from {
         transform: rotate(0deg);
@@ -251,7 +180,7 @@ const CAL = 'https://cal.com/blackwell-systems';
         alt="Building AI Agents in Go: From the Agent Loop to Production, by Dayna Blackwell. Published by Packt."
         width="1536"
         height="1024"
-        class="mx-auto w-full rounded-lg shadow-lg"
+        class="frame mx-auto w-full"
         loading="lazy"
       />
     </Fragment>
@@ -294,7 +223,7 @@ const CAL = 'https://cal.com/blackwell-systems';
         alt="The Go Standard Library: A Practical Reference for Idiomatic Go Programming, by Dayna Blackwell."
         width="1536"
         height="864"
-        class="mx-auto w-full rounded-lg shadow-lg"
+        class="frame mx-auto w-full"
         loading="lazy"
       />
     </Fragment>
@@ -574,22 +503,17 @@ const CAL = 'https://cal.com/blackwell-systems';
   />
 
   <!-- Cost Calculator: the free number, right before the ask -->
-  <section class="py-16 bg-white dark:bg-[#252627]">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl text-center">
-      <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+  <section class="py-12 md:py-14 lg:py-16">
+    <div class="mx-auto px-5 md:px-6 max-w-5xl text-center">
+      <div class="panel overflow-hidden">
         <iframe
           src="https://gcformat.com/calculator-embed.html"
           style="width:100%; height:900px; border:none; background: transparent;"
           loading="lazy"></iframe>
       </div>
       <div class="mt-8">
-        <a
-          href={CAL}
-          class="inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-400 shadow-xl shadow-primary-500/20 px-8 py-4 text-lg"
-        >
-          Book a Free Audit →
-        </a>
-        <p class="text-sm text-slate-500 mt-3">30 minutes. We'll show you your actual savings on your real data.</p>
+        <a href={CAL} class="btn-primary"> Book a Free Audit → </a>
+        <p class="text-sm text-muted mt-4">30 minutes. We'll show you your actual savings on your real data.</p>
       </div>
     </div>
   </section>

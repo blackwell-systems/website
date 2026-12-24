@@ -38,11 +38,11 @@ const columnsClass =
         {items.map(({ title: itemTitle, description, callToAction }) => (
           <div class="feature-item">
             {itemTitle && (
-              <h3 class="font-heading text-[1.2rem] md:text-[1.3rem] font-semibold tracking-tight leading-snug">{itemTitle}</h3>
+              <h3 class="font-heading text-[1.25rem] md:text-[1.35rem] font-bold tracking-tighter leading-snug text-heading">{itemTitle}</h3>
             )}
             {description && <p class:list={[{ 'mt-2': itemTitle }, 'text-muted leading-relaxed']} set:html={description} />}
             {callToAction && (
-              <div class:list={[{ 'mt-3': itemTitle || description }]}>
+              <div class="feature-cta">
                 <Button variant="link" {...callToAction} />
               </div>
             )}

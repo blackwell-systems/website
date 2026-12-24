@@ -12,12 +12,28 @@
   --color-accent: var(--aw-color-accent);
   --color-default: var(--aw-color-text-default);
   --color-muted: var(--aw-color-text-muted);
+  --color-heading: var(--aw-color-text-heading);
+  --color-faint: var(--aw-color-text-faint);
+  --color-surface: var(--aw-color-surface);
+  --color-line: var(--aw-color-line);
+  --color-line-strong: var(--aw-color-line-strong);
+  --color-on-primary: var(--aw-color-on-primary);
 
+  /* Corners: 4px on boxes (cards, panels, inputs, images, badges), square on ruled grids,
+     full pills on buttons, and a circle for the portrait. */
+  --radius-box: 4px;
+
+  /* Heading metrics tuned for Fraunces (the stock -0.05em is too tight for a serif) */
+  --tracking-tighter: -0.02em;
+  --leading-tighter: 1.1;
+
+  /* var() must stay unquoted: in quotes it is a literal family name and every stack falls through to system-ui */
   --font-sans:
-    'var(--aw-font-sans, ui-sans-serif)', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-serif: 'var(--aw-font-serif, ui-serif)', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-heading: 'var(--aw-font-heading, ui-sans-serif)', ui-sans-serif, system-ui, sans-serif;
+  --font-serif:
+    var(--aw-font-serif, ui-serif), 'Iowan Old Style', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-heading: var(--aw-font-heading, ui-serif), 'Iowan Old Style', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-fade: fadeInUp 1s both;
@@ -55,11 +71,11 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-primary focus:ring-offset-transparent focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-[#252627] dark:hover:border-[#333333] cursor-pointer;
+  @apply inline-flex items-center justify-center rounded-full border border-line-strong bg-transparent font-medium text-center text-[0.9375rem] text-heading leading-snug transition-colors py-3 px-6 md:px-7 ease-out duration-200 hover:border-primary hover:bg-primary/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary cursor-pointer;
 }
 
 @utility btn-primary {
-  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+  @apply btn font-medium bg-primary text-on-primary border-primary hover:bg-secondary hover:border-secondary hover:text-on-primary;
 }
 
 @utility btn-secondary {
@@ -67,7 +83,7 @@
 }
 
 @utility btn-tertiary {
-  @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+  @apply btn border-transparent shadow-none text-muted hover:text-white hover:bg-transparent hover:border-transparent;
 }
 
 #header.scroll > div:first-child {
@@ -76,8 +92,14 @@
 }
 .dark #header.scroll > div:first-child,
 #header.scroll.dark > div:first-child {
-  @apply bg-page md:bg-[#1d1e20] border-b border-gray-500/20;
+  @apply bg-page border-b border-line;
   box-shadow: none;
+}
+@media (min-width: 768px) {
+  .dark #header.scroll > div:first-child,
+  #header.scroll.dark > div:first-child {
+    background-color: color-mix(in srgb, var(--aw-color-bg-page) 88%, transparent);
+  }
 }
 
 #header.expanded nav {
@@ -119,6 +141,12 @@
 
 /* ===================== Editorial layer: unify with the blog ===================== */
 
+/* Keyboard focus: one visible ring everywhere, never on mouse click */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--aw-color-secondary);
+  outline-offset: 3px;
+}
+
 /* Header nav: mono uppercase + double-underline sweep (matches blog header) */
 #header nav > ul > li > a,
 #header nav > ul > li > button {
@@ -128,13 +156,21 @@
   font-size: 13px;   /* absolute px to match the blog nav and resist 2xl root scaling */
   font-weight: 500;
   position: relative;
+  color: var(--aw-color-text-muted);
+  transition: color 0.2s ease;
+  --nav-pad: 16px;
+}
+#header nav > ul > li > a:hover,
+#header nav > ul > li > a:focus-visible,
+#header nav > ul > li > a.aw-link-active {
+  color: var(--aw-color-text-heading);
 }
 #header nav > ul > li > a::before,
 #header nav > ul > li > a::after {
   content: "";
   position: absolute;
-  left: 16px;
-  right: 16px;
+  left: var(--nav-pad);
+  right: var(--nav-pad);
   height: 2px;
   background: var(--aw-color-primary);
   transform: scaleX(0);
@@ -144,24 +180,264 @@
 #header nav > ul > li > a::before { top: calc(50% - 13px); transform-origin: left; }
 #header nav > ul > li > a::after  { top: calc(50% + 13px); transform-origin: right; }
 #header nav > ul > li > a:hover::before,
-#header nav > ul > li > a:hover::after { transform: scaleX(1); }
+#header nav > ul > li > a:hover::after,
+#header nav > ul > li > a:focus-visible::before,
+#header nav > ul > li > a:focus-visible::after {
+  transform: scaleX(1);
+}
+/* Current page: the lower rule stays drawn */
+#header nav > ul > li > a.aw-link-active::after {
+  transform: scaleX(1);
+}
+
+/* Tablet: six links plus logo and CTA only fit one row if the nav tightens up */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #header nav > ul > li > a,
+  #header nav > ul > li > button {
+    --nav-pad: 9px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding-left: var(--nav-pad);
+    padding-right: var(--nav-pad);
+  }
+}
+
+/* Mobile menu: a ruled list instead of loose links, no sweep */
+@media (max-width: 767px) {
+  #header.expanded nav {
+    padding: 8px 28px 0;
+  }
+  #header nav > ul > li {
+    border-bottom: 1px solid var(--aw-color-line);
+  }
+  #header nav > ul > li > a,
+  #header nav > ul > li > button {
+    font-size: 14px;
+    padding: 18px 0;
+  }
+  #header nav > ul > li > a::before,
+  #header nav > ul > li > a::after {
+    display: none;
+  }
+  #header nav > ul > li > a.aw-link-active {
+    color: var(--aw-color-primary);
+  }
+}
 
 /* Section eyebrow -> "## LABEL" mono band (Headline.astro tagline) */
 .section-eyebrow {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
   font-weight: 500 !important;
-  letter-spacing: 0.06em !important;
-  font-size: 0.78rem !important;
+  letter-spacing: 0.08em !important;
+  font-size: 0.75rem !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase;
+  color: var(--aw-color-primary);
+  margin-bottom: 0.85rem;
 }
-.section-eyebrow::before { content: "## "; color: var(--aw-color-primary); }
+.section-eyebrow::before {
+  content: '## ';
+  color: var(--aw-color-text-faint);
+}
 
-/* Footer headings: mono uppercase */
+/* Small mono label: stat captions, strip labels, book meta, footer headings */
+.mono-label,
 .footer-heading {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--aw-color-text-faint);
+}
+
+/* Text link with an arrow: the resting affordance for "read more" style links */
+.link-arrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--aw-color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.link-arrow::after {
+  content: '\2192';
+  transition: transform 0.2s ease;
+}
+.link-arrow:hover,
+.link-arrow:focus-visible {
+  color: var(--aw-color-secondary);
+}
+.link-arrow:hover::after,
+.link-arrow:focus-visible::after {
+  transform: translateX(3px);
+}
+
+/* Inline text link inside running copy */
+.link-inline {
+  color: var(--aw-color-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--aw-color-primary) 45%, transparent);
+  text-underline-offset: 0.2em;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+.link-inline:hover,
+.link-inline:focus-visible {
+  color: var(--aw-color-secondary);
+  text-decoration-color: currentColor;
+}
+
+/* Points: the blue rule that replaced the checkmarks, defined once */
+.point {
+  border-left: 2px solid color-mix(in srgb, var(--aw-color-primary) 55%, transparent);
+  padding-left: 1rem;
+}
+
+/* Boxes: one border, one corner, one raised surface */
+.panel {
+  border: 1px solid var(--aw-color-line);
+  border-radius: var(--radius-box);
+  background: color-mix(in srgb, var(--aw-color-surface) 55%, transparent);
+}
+.card {
+  border: 1px solid var(--aw-color-line);
+  border-radius: var(--radius-box);
+  background: var(--aw-color-bg-page);
+}
+.frame {
+  border-radius: var(--radius-box);
+  box-shadow:
+    0 0 0 1px var(--aw-color-line),
+    0 18px 40px -18px rgb(0 0 0 / 55%);
+}
+
+/* Status badge (books): mono label in a hairline box, tone carried by the text and a dot */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--radius-box);
+}
+.badge::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  border: 1px solid var(--aw-color-line-strong);
+  border-radius: var(--radius-box);
+  background: var(--aw-color-bg-page);
+  padding: 0.75rem 1rem;
+  color: var(--aw-color-text-heading);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.field:hover {
+  border-color: color-mix(in srgb, var(--aw-color-text-heading) 36%, transparent);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--aw-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aw-color-primary) 30%, transparent);
+}
+
+/* Adoption strips (homepage proof strip + AdoptedBy). Sizes pinned to px so 2xl root scaling can't inflate them. */
+.strip {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  line-height: 1.3;
+}
+.strip-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--aw-color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.strip-items {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.strip-item {
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--aw-color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 5px;
+}
+.strip-item:hover,
+.strip-item:focus-visible {
+  color: var(--aw-color-text-heading);
+}
+.strip-note {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--aw-color-primary);
+}
+.strip-sep {
+  color: var(--aw-color-line-strong);
+  font-size: 11px;
+}
+.strip-more {
+  color: var(--aw-color-text-faint);
+}
+.strip-logo {
+  height: 14px;
+  width: auto;
+  display: inline;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+.strip-item:hover .strip-logo {
+  opacity: 1;
+}
+/* Wherever the row wraps: label on its own line, and no separators (they dangle at line ends) */
+@media (max-width: 1023px) {
+  .strip-label {
+    flex-basis: 100%;
+  }
+  .strip-items {
+    gap: 8px 16px;
+  }
+  .strip-sep {
+    display: none;
+  }
 }
 
 /* Signature flowing-curves backdrop, matched to the blog */
@@ -201,27 +477,52 @@ body::after {
 
 /* ===================== Premium typography pass ===================== */
 /* Fraunces optical sizing: browser picks opsz by rendered size */
-h1, h2, h3, h4, .font-heading { font-optical-sizing: auto; }
-/* Comfortable body leading in content areas */
-.text-muted, .text-default p { line-height: 1.65; }
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+/* Comfortable body leading in content areas. These rules are unlayered, so they beat
+   utilities: anything that sets its own leading-* class is left alone. */
+.text-muted:not([class*='leading-']),
+.text-default p:not([class*='leading-']) {
+  line-height: 1.65;
+}
 /* Stats numerals: mono + tabular figures (also set on the element) */
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* Editorial bordered grid for Features (hairline-ruled cells, like the blog catalog) */
+/* Editorial ruled grid for Features (hairline-ruled cells, like the blog catalog).
+   Each cell draws its own 1px ring and the 1px gap makes neighbours share it, so an
+   incomplete last row just ends instead of leaving a filled empty cell. */
 .feature-grid {
   gap: 1px;
-  background: color-mix(in srgb, var(--aw-color-text-default) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--aw-color-text-default) 12%, transparent);
-  border-radius: 3px;
-  overflow: hidden;
+  padding: 1px;
 }
 .feature-item {
+  display: flex;
+  flex-direction: column;
   background: var(--aw-color-bg-page);
+  /* opaque mix, not the translucent line token: neighbours overlap in the gap and alpha would double up */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--aw-color-text-heading) 11%, var(--aw-color-bg-page));
   padding: 1.75rem 1.75rem 2rem;
   margin: 0 !important;
   max-width: none;
   transition: background 0.2s ease;
 }
-.feature-item:hover {
-  background: color-mix(in srgb, var(--aw-color-primary) 7%, var(--aw-color-bg-page));
+/* Links sit on a shared baseline at the bottom of each row */
+.feature-item > .feature-cta {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+/* Only cells that lead somewhere respond to hover */
+.feature-item:has(a):hover {
+  background: color-mix(in srgb, var(--aw-color-primary) 6%, var(--aw-color-bg-page));
+}
+@media (max-width: 639px) {
+  .feature-item {
+    padding: 1.5rem 1.25rem 1.6rem;
+  }
 }

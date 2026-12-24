@@ -16,9 +16,9 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAE-cmZsa9amJY-Bl';
 <Layout metadata={metadata}>
   <h1 class="sr-only">Contact</h1>
 
-  <section class="px-4 sm:px-6 pt-8 pb-16">
+  <section class="px-5 sm:px-6 pt-10 md:pt-14 pb-16 md:pb-24">
     <div class="mx-auto max-w-2xl">
-      <p class="text-lg text-gray-600 dark:text-slate-400 mb-8 text-center">
+      <p class="text-lg text-muted mb-10 text-center">
         Tell me what you're weighing: a build-or-buy call, a claim to verify, an LLM bill to cut, or a
         fractional-CTO seat. Send the details and I'll reply.
       </p>
@@ -26,40 +26,40 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAE-cmZsa9amJY-Bl';
       <form
         id="contact-form"
         novalidate
-        class="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#252627] p-6 sm:p-8 shadow-sm"
+        class="panel p-6 sm:p-10"
       >
         <div class="mb-5">
-          <label for="name" class="block text-sm font-medium mb-1">Name</label>
+          <label for="name" class="mono-label block mb-2">Name</label>
           <input
             id="name"
             name="name"
             type="text"
             required
             autocomplete="name"
-            class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent px-4 py-3 text-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="field"
           />
         </div>
 
         <div class="mb-5">
-          <label for="email" class="block text-sm font-medium mb-1">Email</label>
+          <label for="email" class="mono-label block mb-2">Email</label>
           <input
             id="email"
             name="email"
             type="email"
             required
             autocomplete="email"
-            class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent px-4 py-3 text-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="field"
           />
         </div>
 
         <div class="mb-5">
-          <label for="message" class="block text-sm font-medium mb-1">What are you working on?</label>
+          <label for="message" class="mono-label block mb-2">What are you working on?</label>
           <textarea
             id="message"
             name="message"
             rows="5"
             required
-            class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent px-4 py-3 text-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="field"
           ></textarea>
         </div>
 
@@ -74,7 +74,7 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAE-cmZsa9amJY-Bl';
         <button
           id="submit-btn"
           type="submit"
-          class="inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 bg-primary-600 dark:bg-primary-500 text-white hover:bg-primary-700 dark:hover:bg-primary-400 shadow-lg shadow-primary-500/20 px-8 py-3 text-md w-full sm:w-auto"
+          class="btn-primary w-full sm:w-auto sm:min-w-[9rem] disabled:opacity-60 disabled:cursor-not-allowed"
         >
           Send
         </button>
@@ -82,13 +82,13 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAE-cmZsa9amJY-Bl';
         <p id="form-status" role="status" aria-live="polite" class="mt-4 text-sm"></p>
       </form>
 
-      <p class="mt-8 text-center text-gray-600 dark:text-slate-400">
+      <p class="mt-8 text-center text-muted">
         Prefer email?
-        <a class="text-primary-600 dark:text-primary-400 underline" href="mailto:dayna@blackwell-systems.com"
+        <a class="link-inline" href="mailto:dayna@blackwell-systems.com"
           >dayna@blackwell-systems.com</a
         >
         &nbsp;·&nbsp; Prefer a call?
-        <a class="text-primary-600 dark:text-primary-400 underline" href="https://cal.com/blackwell-systems"
+        <a class="link-inline" href="https://cal.com/blackwell-systems"
           >cal.com/blackwell-systems</a
         >
       </p>
@@ -106,7 +106,7 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAE-cmZsa9amJY-Bl';
 
       function show(msg, ok) {
         statusEl.textContent = msg;
-        statusEl.style.color = ok ? '#16a34a' : '#dc2626';
+        statusEl.style.color = ok ? '#6ee7b7' : '#fca5a5';
       }
 
       form.addEventListener('submit', async function (e) {
